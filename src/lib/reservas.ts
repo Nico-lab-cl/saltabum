@@ -97,9 +97,9 @@ export function estaLibre(fecha: string, producto: string, inicio: number, horas
 
 /** Desglose del precio en pesos. `comuna` puede faltar mientras el cliente no la elige. */
 export function calcularPrecio(producto: string, horas: number, comuna?: string) {
-  // Una promo cobra su precio de arriendo y la hora extra de cada uno de sus juegos.
+  // Una promo cobra su precio de arriendo y su propia hora extra (no la suma de sus juegos).
   const base = promo(producto)?.precio ?? PRODUCTOS.find((p) => p.id === producto)?.precio ?? PRODUCTOS[0].precio;
-  const extras = Math.max(0, horas - HORAS_BASE) * juegosReserva(producto).reduce((s, j) => s + valorHoraExtra(j), 0);
+  const extras = Math.max(0, horas - HORAS_BASE) * (promo(producto)?.horaExtra ?? valorHoraExtra(producto));
   const despacho = COMUNAS.find((c) => c.nombre === comuna)?.despacho ?? 0;
   return { base, extras, despacho, total: base + extras + despacho };
 }

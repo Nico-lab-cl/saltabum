@@ -15,7 +15,7 @@ Los juegos
 - Castillo Pirata: castillo inflable con tobogán y circuito de obstáculos.
 - Castillo Fórmula 1: castillo inflable con tobogán y obstáculos adentro.
 - Cama Elástica (también le dicen cama saltarina): redonda, de 3 m de diámetro y 4 m de alto con la malla de protección, postes acolchados y escalera. Hasta 4 niños a la vez, de 4 a 12 años. Necesita 5 × 5 m libres, va en pasto, cemento o piso interior (con techo de más de 4 m) y no usa electricidad. $39.990 por 3 horas y $10.000 cada hora extra. Estuvo en el Seven Fest de Gimnasio Seven, en el Jardín Botánico de Viña del Mar.
-- Promo de verano (dos juegos juntos, solo el arriendo por 3 horas; el despacho y las horas extra de cada juego van aparte): Megatobogán + Cama Elástica a $100.000 (por separado $109.980) y Castillo Pirata + Cama Elástica a $80.000 (por separado $89.980). Ofrécela cuando busquen el Megatobogán o el Pirata, o un evento con muchos niños.
+- Promo de verano (dos juegos juntos, solo el arriendo por 3 horas; el despacho va aparte y cada hora extra cuesta $15.000 por los dos juegos juntos): Megatobogán + Cama Elástica a $100.000 (por separado $109.980) y Castillo Pirata + Cama Elástica a $80.000 (por separado $89.980). Ofrécela cuando busquen el Megatobogán o el Pirata, o un evento con muchos niños.
 - En la web hay videos reales de los cuatro, y cada juego se puede girar en 3D y ver en el patio a tamaño real con la cámara del celular («Verlo en tu espacio», en saltabum.cl).
 
 Qué incluye y cómo funciona

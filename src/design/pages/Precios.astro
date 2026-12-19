@@ -69,7 +69,7 @@ import PromoVerano from "../sections/PromoVerano.astro";
                   <span class="font-display text-rojo-texto block text-2xl font-bold">{pesos(p.precio)}</span>
                   <span class="text-noche-suave text-sm">Por separado <s>{pesos(p.juegos.reduce((s, j) => s + (PRODUCTOS.find((x) => x.id === j)?.precio ?? 0), 0))}</s></span>
                 </td>
-                <td class="p-4">Los dos juegos por {DESDE_HORAS}, solo arriendo · despacho y horas extra aparte</td>
+                <td class="p-4">Los dos juegos por {DESDE_HORAS}, solo arriendo · hora extra {pesos(p.horaExtra)} por los dos · despacho aparte</td>
               </tr>
             ))
           }

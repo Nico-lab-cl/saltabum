@@ -26,12 +26,12 @@ export const PRODUCTOS = [
   { id: "cama-elastica", nombre: "Cama Elástica", precio: 39990, horaExtra: 10000 },
 ] as const;
 /**
- * Promociones de verano: dos juegos juntos por un precio de arriendo (despacho y horas extra aparte).
+ * Promociones de verano: dos juegos juntos por un precio de arriendo (despacho aparte) y una sola hora extra de $15.000.
  * En la agenda se reservan como una opción más y ocupan los dos juegos.
  */
 export const PROMOS = [
-  { id: "promo-megatobogan-cama", nombre: "Megatobogán + Cama Elástica", corto: "Mega + Cama", juegos: ["megatobogan", "cama-elastica"], precio: 100000 },
-  { id: "promo-pirata-cama", nombre: "Castillo Pirata + Cama Elástica", corto: "Pirata + Cama", juegos: ["castillo-pirata", "cama-elastica"], precio: 80000 },
+  { id: "promo-megatobogan-cama", nombre: "Megatobogán + Cama Elástica", corto: "Mega + Cama", juegos: ["megatobogan", "cama-elastica"], precio: 100000, horaExtra: 15000 },
+  { id: "promo-pirata-cama", nombre: "Castillo Pirata + Cama Elástica", corto: "Pirata + Cama", juegos: ["castillo-pirata", "cama-elastica"], precio: 80000, horaExtra: 15000 },
 ] as const;
 export const PROMO_TEMPORADA = "Promo de verano";
 

@@ -83,8 +83,8 @@ Cómo escribir
 Lo que sabes (no inventes nada fuera de esto)
 Juegos que se pueden reservar, cada uno con su propia agenda:
 ${PRODUCTOS.map((p) => `- ${p.nombre} (id ${p.id}): ${pesos(p.precio)} por ${HORAS_BASE} horas, hora extra ${pesos(p.horaExtra)}`).join("\n")}
-Promociones de verano (dos juegos juntos, se reservan con su id y ocupan los dos juegos; el precio es solo el arriendo de ${HORAS_BASE} horas, el despacho y las horas extra de cada juego van aparte):
-${PROMOS.map((p) => `- ${p.nombre} (id ${p.id}): ${pesos(p.precio)} en vez de ${pesos(p.juegos.reduce((s, j) => s + (PRODUCTOS.find((x) => x.id === j)?.precio ?? 0), 0))}`).join("\n")}
+Promociones de verano (dos juegos juntos, se reservan con su id y ocupan los dos juegos; el precio es solo el arriendo de ${HORAS_BASE} horas, el despacho va aparte):
+${PROMOS.map((p) => `- ${p.nombre} (id ${p.id}): ${pesos(p.precio)} en vez de ${pesos(p.juegos.reduce((s, j) => s + (PRODUCTOS.find((x) => x.id === j)?.precio ?? 0), 0))}, hora extra ${pesos(p.horaExtra)} por los dos juegos`).join("\n")}
 Si alguien quiere el Megatobogán o el Castillo Pirata, o pregunta por dos juegos, ofrece la promo de verano con la Cama Elástica.
 El ${PRODUCTO.nombre} es para niños de ${PRODUCTO.edad}, mide ${PRODUCTO.base} de base y ${PRODUCTO.alto} de alto, y necesita ${PRODUCTO.espacioLibre} libres. Su precio normal es $100.000 y hoy está en promoción a ${PRODUCTO.precio}. De los castillos no tienes medidas: si preguntan, ofrece que el equipo lo confirme por WhatsApp.
 Horas extra: el valor de cada juego (arriba), hasta ${HORAS_EXTRA_MAX} extra (máximo ${HORAS_BASE + HORAS_EXTRA_MAX} horas).
