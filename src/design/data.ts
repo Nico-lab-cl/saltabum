@@ -14,15 +14,16 @@ export const DESDE = "$39.990";
 /** Precio normal del Megatobogán por el mismo bloque, se muestra tachado junto a la promoción. */
 export const PRECIO_NORMAL = "$100.000";
 export const DESDE_HORAS = "3 horas";
-/** Valor de cada hora adicional sobre el bloque base. */
+/** Valor de cada hora adicional sobre el bloque base en los inflables (la cama elástica tiene el suyo en PRODUCTOS). */
 export const HORA_EXTRA = "$15.000";
 /** Modelo 3D a escala real (scripts/generar-modelo-3d.mjs). Al cambiarlo, súbele la versión al nombre: /modelos se guarda 7 días en caché. */
-/** Juegos que se pueden reservar en la agenda (precio del bloque base en pesos). Cada uno tiene su propia disponibilidad. */
+/** Juegos que se pueden reservar en la agenda (precio del bloque base y de cada hora extra, en pesos). Cada uno tiene su propia disponibilidad. */
+const EXTRA = Number(HORA_EXTRA.replace(/\D/g, ""));
 export const PRODUCTOS = [
-  { id: "megatobogan", nombre: PRODUCTO.nombre, precio: Number(PRODUCTO.precio.replace(/\D/g, "")) },
-  { id: "castillo-pirata", nombre: "Castillo Pirata", precio: 49990 },
-  { id: "castillo-formula-1", nombre: "Castillo Fórmula 1", precio: 49990 },
-  { id: "cama-elastica", nombre: "Cama Elástica", precio: 39990 },
+  { id: "megatobogan", nombre: PRODUCTO.nombre, precio: Number(PRODUCTO.precio.replace(/\D/g, "")), horaExtra: EXTRA },
+  { id: "castillo-pirata", nombre: "Castillo Pirata", precio: 49990, horaExtra: EXTRA },
+  { id: "castillo-formula-1", nombre: "Castillo Fórmula 1", precio: 49990, horaExtra: EXTRA },
+  { id: "cama-elastica", nombre: "Cama Elástica", precio: 39990, horaExtra: 10000 },
 ] as const;
 /** Abono para reservar, en pesos. */
 export const ABONO = 20000;

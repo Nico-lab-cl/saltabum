@@ -1,6 +1,6 @@
 ---
 // /precios-arriendo-juegos-inflables/ — pillar de precios: arriendo, hora adicional, despacho y ejemplos de total.
-import { COMUNAS, DESDE, DESDE_HORAS, HORA_EXTRA } from "../data";
+import { COMUNAS, DESDE, DESDE_HORAS, HORA_EXTRA, PRODUCTOS } from "../data";
 import { INFLABLES, espacioTexto, pesos } from "../inflables";
 import { RUTAS, type Pregunta } from "../seo";
 import CtaFinal from "../components/CtaFinal.astro";
@@ -18,8 +18,10 @@ const { migas, preguntas } = Astro.props;
 
 const num = (s: string) => Number(s.replace(/\D/g, ""));
 const clp = (n: number) => `$${n.toLocaleString("es-CL")}`;
-const base = num(DESDE);
-const extra = num(HORA_EXTRA);
+// Ejemplos con el juego más económico (el del precio «desde») y su hora extra.
+const economico = PRODUCTOS.reduce((a, b) => (b.precio < a.precio ? b : a));
+const base = economico.precio;
+const extra = economico.horaExtra;
 const EJEMPLOS = [
   { caso: "Cumpleaños de 3 horas en Viña del Mar", detalle: "Arriendo base, despacho gratis", total: base },
   { caso: "Cumpleaños de 4 horas en Quilpué", detalle: `Arriendo base, 1 hora adicional y despacho $5.000`, total: base + extra + 5000 },
@@ -57,7 +59,7 @@ const INCLUYE = ["Despacho según comuna", "Montaje en 30 minutos", "Juegos revi
               </tr>
             ))
           }
-          <tr class="border-noche/10 border-t"><td class="p-4 font-bold">Hora adicional</td><td class="font-display p-4 text-2xl font-bold">{HORA_EXTRA}</td><td class="p-4">Por cada hora extra</td></tr>
+          <tr class="border-noche/10 border-t"><td class="p-4 font-bold">Hora adicional</td><td class="font-display p-4 text-2xl font-bold">{HORA_EXTRA}</td><td class="p-4">Por cada hora extra en los inflables, {pesos(PRODUCTOS.find((p) => p.id === "cama-elastica")!.horaExtra)} en la cama elástica</td></tr>
           <tr class="border-noche/10 border-t"><td class="p-4 font-bold">Abono para reservar</td><td class="font-display p-4 text-2xl font-bold">$20.000</td><td class="p-4">Se descuenta del total</td></tr>
         </tbody>
       </table>

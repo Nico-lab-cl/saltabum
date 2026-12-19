@@ -21,6 +21,8 @@ export const MARGEN = 60;
 export const DIAS_RESERVABLES = 90;
 
 export const VALOR_HORA_EXTRA = Number(HORA_EXTRA.replace(/\D/g, ""));
+/** Valor de la hora extra de un juego (la cama elástica cuesta menos). */
+export const valorHoraExtra = (producto: string) => PRODUCTOS.find((p) => p.id === producto)?.horaExtra ?? VALOR_HORA_EXTRA;
 export { ABONO };
 
 export type ProductoId = (typeof PRODUCTOS)[number]["id"];
@@ -84,7 +86,7 @@ export function estaLibre(fecha: string, producto: string, inicio: number, horas
 /** Desglose del precio en pesos. `comuna` puede faltar mientras el cliente no la elige. */
 export function calcularPrecio(producto: string, horas: number, comuna?: string) {
   const base = PRODUCTOS.find((p) => p.id === producto)?.precio ?? PRODUCTOS[0].precio;
-  const extras = Math.max(0, horas - HORAS_BASE) * VALOR_HORA_EXTRA;
+  const extras = Math.max(0, horas - HORAS_BASE) * valorHoraExtra(producto);
   const despacho = COMUNAS.find((c) => c.nombre === comuna)?.despacho ?? 0;
   return { base, extras, despacho, total: base + extras + despacho };
 }

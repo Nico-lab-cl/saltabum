@@ -375,7 +375,7 @@ const botonRedondo =
     etiquetaHorario,
     iniciosPosibles,
     pesos,
-    VALOR_HORA_EXTRA,
+    valorHoraExtra,
   } from "@/lib/reservas";
   import { PRODUCTOS } from "../data";
 
@@ -619,7 +619,7 @@ const botonRedondo =
     function actualizar() {
       const extra = horas - HORAS_BASE;
       setTexto("[data-horas]", String(horas));
-      setTexto("[data-horas-extra]", extra ? `+${extra} hora${extra > 1 ? "s" : ""}, ${pesos(extra * VALOR_HORA_EXTRA)}` : "Sin horas extra");
+      setTexto("[data-horas-extra]", extra ? `+${extra} hora${extra > 1 ? "s" : ""}, ${pesos(extra * valorHoraExtra(producto()))}` : "Sin horas extra");
       btnMenos.disabled = horas <= HORAS_BASE;
       btnMas.disabled = horas >= HORAS_BASE + HORAS_EXTRA_MAX;
 

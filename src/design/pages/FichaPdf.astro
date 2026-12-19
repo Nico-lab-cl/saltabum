@@ -4,8 +4,8 @@
 // superficies, normas, más fotos y contacto. Los PDF se generan con `node scripts/generar-fichas-pdf.mjs`.
 import { getImage } from "astro:assets";
 import { SITE } from "@/config/site";
-import { DESDE_HORAS, HORA_EXTRA } from "../data";
-import { NORMAS, base, dimensiones, edadTexto, espacio, espacioTexto, medidas, metros, pesos, type Inflable } from "../inflables";
+import { DESDE_HORAS } from "../data";
+import { NORMAS, base, dimensiones, edadTexto, horaExtra, espacio, espacioTexto, medidas, metros, pesos, type Inflable } from "../inflables";
 import Icon from "../components/Icon.astro";
 import Wordmark from "../components/Wordmark.astro";
 
@@ -35,7 +35,7 @@ const FILAS = [
   ["Superficie total requerida", `${metros(e.largo)} m × ${metros(e.ancho)} m`],
   ["Capacidad máxima", `${i.capacidad} niños a la vez`],
   ["Edad recomendada", `Desde ${i.edad.desde} hasta ${i.edad.hasta} años`],
-  ["Arriendo", `Bloque de ${DESDE_HORAS}, hora adicional ${HORA_EXTRA}`],
+  ["Arriendo", `Bloque de ${DESDE_HORAS}, hora adicional ${horaExtra(i)}`],
   ["Incluye", "Despacho, montaje en 30 minutos y retiro"],
 ];
 const tarjeta = "border-noche bg-blanco rounded-[5mm] border-[0.6mm]";
@@ -99,7 +99,7 @@ const tarjeta = "border-noche bg-blanco rounded-[5mm] border-[0.6mm]";
               <>
                 <p class="text-[3.2mm] font-extrabold uppercase">Arriendo por {DESDE_HORAS}</p>
                 <p class="font-display text-[15mm] leading-[15mm] font-bold">{pesos(i.precio)}</p>
-                <p class="text-[3.6mm] font-bold">Hora adicional {HORA_EXTRA}</p>
+                <p class="text-[3.6mm] font-bold">Hora adicional {horaExtra(i)}</p>
               </>
             )
           }

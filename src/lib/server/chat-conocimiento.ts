@@ -14,7 +14,7 @@ Los juegos
 - Megatobogán Arcoíris: rojo, amarillo, azul y verde, con tobogán doble, túneles para gatear, arcos y un muro o bloque para trepar. Juegan varios niños a la vez. Para niños de 3 a 12 años.
 - Castillo Pirata: castillo inflable con tobogán y circuito de obstáculos.
 - Castillo Fórmula 1: castillo inflable con tobogán y obstáculos adentro.
-- Cama Elástica (también le dicen cama saltarina): redonda, de 3 m de diámetro y 4 m de alto con la malla de protección, postes acolchados y escalera. Hasta 4 niños a la vez, de 4 a 12 años. Necesita 5 × 5 m libres en pasto o tierra firme y pareja y no usa electricidad. $39.990 por 3 horas. Estuvo en el Seven Fest de Gimnasio Seven, en el Jardín Botánico de Viña del Mar.
+- Cama Elástica (también le dicen cama saltarina): redonda, de 3 m de diámetro y 4 m de alto con la malla de protección, postes acolchados y escalera. Hasta 4 niños a la vez, de 4 a 12 años. Necesita 5 × 5 m libres, va en pasto, cemento o piso interior (con techo de más de 4 m) y no usa electricidad. $39.990 por 3 horas y $10.000 cada hora extra. Estuvo en el Seven Fest de Gimnasio Seven, en el Jardín Botánico de Viña del Mar.
 - En la web hay videos reales de los cuatro, y cada juego se puede girar en 3D y ver en el patio a tamaño real con la cámara del celular («Verlo en tu espacio», en saltabum.cl).
 
 Qué incluye y cómo funciona

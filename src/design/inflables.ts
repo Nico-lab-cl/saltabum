@@ -17,7 +17,7 @@ import camaFrente from "./assets/cama-elastica-frente.jpg";
 import camaSaltando from "./assets/cama-elastica-saltando.jpg";
 import camaNinos from "./assets/cama-elastica-ninos.jpg";
 import camaCerros from "./assets/cama-elastica-cerros.jpg";
-import { DESDE_HORAS, HORA_EXTRA, MODELO_3D, PRECIO_NORMAL, PRODUCTO } from "./data";
+import { DESDE_HORAS, HORA_EXTRA, MODELO_3D, PRECIO_NORMAL, PRODUCTO, PRODUCTOS } from "./data";
 import { METAS, PREGUNTAS_PAGINA, RUTAS, type Pregunta } from "./seo";
 
 /** Solo fotos reales del juego (fotos y capturas de nuestros videos). `pos` elige qué parte se ve en un marco horizontal. */
@@ -101,6 +101,11 @@ export const el = (i: Pick<Inflable, "nombre" | "femenino">) => `${i.femenino ? 
 export const del = (i: Pick<Inflable, "nombre" | "femenino">) => `${i.femenino ? "de la" : "del"} ${i.nombre}`;
 /** Con mayúscula inicial, para empezar un título. */
 export const El = (i: Pick<Inflable, "nombre" | "femenino">) => `${i.femenino ? "La" : "El"} ${i.nombre}`;
+/** Valor de la hora extra del juego, con formato («$10.000»). */
+export const horaExtra = (i: Pick<Inflable, "id">) => {
+  const n = PRODUCTOS.find((p) => p.id === i.id)?.horaExtra;
+  return n ? pesos(n) : HORA_EXTRA;
+};
 export const edadTexto = (i: Inflable) => `${i.edad.desde} a ${i.edad.hasta} años`;
 
 /** Parte final de la ruta del inflable («castillo-pirata»), la misma en su página de realidad aumentada. */
@@ -208,7 +213,7 @@ const cama: Omit<Inflable, "preguntas"> = {
   capacidad: 4,
   edad: { desde: 4, hasta: 12 },
   caracteristicas: ["Zona de salto", "Malla de protección", "Postes y borde acolchados", "Escalera de acceso"],
-  superficies: ["Pasto", "Tierra firme y pareja"],
+  superficies: SUPERFICIES,
   precio: 39990,
   pdf: "/fichas/ficha-tecnica-cama-elastica.pdf",
   fotos: [
@@ -229,8 +234,9 @@ const camaPreguntas: Pregunta[] = [
     a: `Mide ${metros(cama.medidas.largo)} m de diámetro y ${metros(cama.medidas.alto)} m de alto con la malla. Con el metro de seguridad por lado necesita ${espacioTexto(cama as Inflable)} libres.`,
   },
   { q: "¿Cuántos niños pueden saltar a la vez?", a: `Hasta ${cama.capacidad} niños a la vez, de ${cama.edad.desde} a ${cama.edad.hasta} años, siempre con un adulto mirando.` },
-  { q: "¿Cuánto cuesta arrendarla?", a: `${pesos(cama.precio)} por ${DESDE_HORAS}, con despacho, montaje y retiro. Cada hora adicional cuesta ${HORA_EXTRA}.` },
-  { q: "¿Necesita electricidad?", a: "No. La cama elástica no lleva soplador, así que no hace falta enchufe. Solo pide un espacio plano en pasto o tierra firme." },
+  { q: "¿Cuánto cuesta arrendarla?", a: `${pesos(cama.precio)} por ${DESDE_HORAS}, con despacho, montaje y retiro. Cada hora adicional cuesta ${horaExtra(cama)}.` },
+  { q: "¿Necesita electricidad?", a: "No. La cama elástica no lleva soplador, así que no hace falta enchufe." },
+  { q: "¿Se puede armar dentro de un salón?", a: `Sí, va en pasto, cemento o piso interior. Como mide ${metros(cama.medidas.alto)} m de alto con la malla, el techo tiene que ser más alto que eso.` },
 ];
 
 export const INFLABLES: Inflable[] = [

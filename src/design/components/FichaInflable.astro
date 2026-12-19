@@ -3,8 +3,8 @@
 // datos clave y el bloque de precio. Lo usan la sección Ficha (página de cada inflable) y el carrusel del inicio.
 // Precio en oferta: el normal va tachado en rojo y el de oferta enorme en noche, con el ahorro en un sello rojo.
 import { getImage } from "astro:assets";
-import { DESDE_HORAS, HORA_EXTRA, mensajeWhatsapp } from "../data";
-import { del, base, edadTexto, espacioTexto, metros, pesos, type Inflable } from "../inflables";
+import { DESDE_HORAS, mensajeWhatsapp } from "../data";
+import { del, base, edadTexto, espacioTexto, horaExtra, metros, pesos, type Inflable } from "../inflables";
 import Icon from "./Icon.astro";
 import WaButton from "./WaButton.astro";
 
@@ -36,7 +36,7 @@ const DATOS = [
   { label: "Capacidad", valor: `${i.capacidad} niños` },
   { label: "Montaje", valor: "30 minutos" },
 ];
-const INCLUYE = ["Despacho gratis en Valparaíso y Viña del Mar", `Hora adicional ${HORA_EXTRA}`, "Reserva con $20.000 de abono, que se descuenta del total"];
+const INCLUYE = ["Despacho gratis en Valparaíso y Viña del Mar", `Hora adicional ${horaExtra(i)}`, "Reserva con $20.000 de abono, que se descuenta del total"];
 // El ahorro se muestra redondeado hacia abajo a miles ($100.000 − $69.990 → «Ahorras $30.000»).
 const ahorro = i.precioNormal ? Math.floor((i.precioNormal - i.precio) / 1000) * 1000 : 0;
 const descuento = i.precioNormal ? Math.round(((i.precioNormal - i.precio) / i.precioNormal) * 100) : 0;

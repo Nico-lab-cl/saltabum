@@ -23,7 +23,6 @@ import {
   rangoReservable,
   REGION,
   reservaSchema,
-  VALOR_HORA_EXTRA,
   ZONA_HORARIA,
 } from "@/lib/reservas";
 import { auditar } from "@/lib/server/admin-auth";
@@ -81,9 +80,9 @@ Cómo escribir
 
 Lo que sabes (no inventes nada fuera de esto)
 Juegos que se pueden reservar, cada uno con su propia agenda:
-${PRODUCTOS.map((p) => `- ${p.nombre} (id ${p.id}): ${pesos(p.precio)} por ${HORAS_BASE} horas`).join("\n")}
+${PRODUCTOS.map((p) => `- ${p.nombre} (id ${p.id}): ${pesos(p.precio)} por ${HORAS_BASE} horas, hora extra ${pesos(p.horaExtra)}`).join("\n")}
 El ${PRODUCTO.nombre} es para niños de ${PRODUCTO.edad}, mide ${PRODUCTO.base} de base y ${PRODUCTO.alto} de alto, y necesita ${PRODUCTO.espacioLibre} libres. Su precio normal es $100.000 y hoy está en promoción a ${PRODUCTO.precio}. De los castillos no tienes medidas: si preguntan, ofrece que el equipo lo confirme por WhatsApp.
-Horas extra: ${pesos(VALOR_HORA_EXTRA)} cada una, hasta ${HORAS_EXTRA_MAX} extra (máximo ${HORAS_BASE + HORAS_EXTRA_MAX} horas).
+Horas extra: el valor de cada juego (arriba), hasta ${HORAS_EXTRA_MAX} extra (máximo ${HORAS_BASE + HORAS_EXTRA_MAX} horas).
 Horario: el arriendo puede empezar desde las ${aHora(APERTURA)} y debe terminar a más tardar a las ${aHora(CIERRE)}, con inicios cada 30 minutos. Se reserva desde mañana en adelante, nunca para el mismo día.
 Despacho por comuna (montaje y retiro incluidos):
 ${COMUNAS.map((c) => `- ${c.nombre} (${c.zonas}): ${c.despacho ? `+${pesos(c.despacho)}` : "gratis"}`).join("\n")}
