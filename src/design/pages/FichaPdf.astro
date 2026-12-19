@@ -5,7 +5,7 @@
 import { getImage } from "astro:assets";
 import { SITE } from "@/config/site";
 import { DESDE_HORAS, HORA_EXTRA } from "../data";
-import { NORMAS, base, edadTexto, espacio, espacioTexto, medidas, metros, pesos, type Inflable } from "../inflables";
+import { NORMAS, base, dimensiones, edadTexto, espacio, espacioTexto, medidas, metros, pesos, type Inflable } from "../inflables";
 import Icon from "../components/Icon.astro";
 import Wordmark from "../components/Wordmark.astro";
 
@@ -30,7 +30,7 @@ const CLAVES = [
 ] as const;
 const FILAS = [
   ["Categoría", i.categoria],
-  ["Dimensiones (largo × ancho × alto)", `${metros(i.medidas.largo)} m × ${metros(i.medidas.ancho)} m × ${metros(i.medidas.alto)} m`],
+  [dimensiones(i).t, dimensiones(i).v],
   ["Área de seguridad", `${metros(i.seguridad)} metro alrededor del juego`],
   ["Superficie total requerida", `${metros(e.largo)} m × ${metros(e.ancho)} m`],
   ["Capacidad máxima", `${i.capacidad} niños a la vez`],
@@ -155,7 +155,7 @@ const tarjeta = "border-noche bg-blanco rounded-[5mm] border-[0.6mm]";
             <div class="grid grid-cols-[1fr_auto] grid-rows-[1fr_auto] gap-[1.5mm]">
               <div class="border-exito bg-verde-burbuja relative rounded-[3mm] border-[0.5mm] border-dashed" style={`aspect-ratio:${e.largo}/${e.ancho}`}>
                 <div
-                  class="border-noche bg-sol font-display absolute flex items-center justify-center rounded-[2mm] border-[0.5mm] text-[4.4mm] font-semibold"
+                  class:list={["border-noche bg-sol font-display absolute flex items-center justify-center border-[0.5mm] text-[4.4mm] font-semibold", i.redonda ? "rounded-full" : "rounded-[2mm]"]}
                   style={`left:${plano.izq}%;top:${plano.arriba}%;width:${plano.ancho}%;height:${plano.alto}%`}
                 >
                   {base(i)}

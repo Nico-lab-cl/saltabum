@@ -8,13 +8,14 @@ const telefono = (PUBLIC_WHATSAPP_NUMBER ?? "56963444133").replace(/^56(\d)(\d{4
 export const CONOCIMIENTO = `Sobre Saltabum
 - Saltabum y Entretenciones, base en Valparaíso. Arriendo de juegos inflables para cumpleaños, empresas, colegios, jardines, municipios, juntas de vecinos y eventos deportivos en la V Región. Más de 15 eventos hechos.
 - Contacto: WhatsApp y teléfono ${telefono}, correo contacto@saltabum.cl, Instagram, Facebook y TikTok @saltabum. Respondemos el mismo día.
-- Estamos sumando más inflables: si buscan algo especial (acuático, cama elástica, combos), que lo pidan y el equipo les cuenta.
+- Estamos sumando más juegos: si buscan algo especial (acuático, combos), que lo pidan y el equipo les cuenta.
 
 Los juegos
 - Megatobogán Arcoíris: rojo, amarillo, azul y verde, con tobogán doble, túneles para gatear, arcos y un muro o bloque para trepar. Juegan varios niños a la vez. Para niños de 3 a 12 años.
 - Castillo Pirata: castillo inflable con tobogán y circuito de obstáculos.
 - Castillo Fórmula 1: castillo inflable con tobogán y obstáculos adentro.
-- En la web hay videos reales de los tres, y el Megatobogán se puede girar en 3D y ver en el patio a tamaño real con la cámara del celular («Verlo en tu espacio», en saltabum.cl).
+- Cama Elástica (también le dicen cama saltarina): redonda, de 3 m de diámetro y 4 m de alto con la malla de protección, postes acolchados y escalera. Hasta 4 niños a la vez, de 4 a 12 años. Necesita 5 × 5 m libres en pasto o tierra firme y pareja y no usa electricidad. $39.990 por 3 horas. Estuvo en el Seven Fest de Gimnasio Seven, en el Jardín Botánico de Viña del Mar.
+- En la web hay videos reales de los cuatro, y cada juego se puede girar en 3D y ver en el patio a tamaño real con la cámara del celular («Verlo en tu espacio», en saltabum.cl).
 
 Qué incluye y cómo funciona
 - El precio incluye despacho según comuna, montaje en unos 30 minutos y retiro al terminar. Sin costos ocultos: la luz la pone el cliente (menos de $2.000 por evento).

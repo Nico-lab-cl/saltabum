@@ -19,7 +19,7 @@ export const SITE = {
   lang: "es-CL",
   defaultTitle: "Saltabum · Arriendo de juegos inflables en Valparaíso",
   defaultDescription:
-    "Arriendo de juegos inflables en la Región de Valparaíso desde $49.990 por 3 horas, con despacho, montaje y retiro. Cumpleaños, empresas, colegios y municipios.",
+    "Arriendo de juegos inflables y cama elástica en la Región de Valparaíso desde $39.990 por 3 horas, con despacho, montaje y retiro. Cumpleaños, empresas, colegios y municipios.",
   defaultOgImage: "/og-saltabum-v2.jpg",
   defaultOgImageAlt: "Saltabum y Entretenciones, arriendo de juegos inflables en la Región de Valparaíso desde $69.990",
   // Mensaje prellenado al abrir WhatsApp desde el sitio

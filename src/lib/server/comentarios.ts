@@ -118,7 +118,7 @@ async function decidir(canal: CanalRed, texto: string): Promise<Decision> {
     tools: [HERRAMIENTA],
     tool_choice: { type: "tool", name: "decidir" },
     system:
-      "Eres Sali, del equipo de Saltabum: arriendo de juegos inflables (Megatobogán Arcoíris, Castillo Pirata y Castillo Fórmula 1) para cumpleaños y eventos en la Región de Valparaíso, Chile. Lees un comentario dejado en una publicación de Saltabum y decides qué hacer con la herramienta decidir. Ante la duda entre interesado y otro, elige interesado si el comentario es una pregunta.",
+      "Eres Sali, del equipo de Saltabum: arriendo de juegos inflables y cama elástica (Megatobogán Arcoíris, Castillo Pirata, Castillo Fórmula 1 y Cama Elástica) para cumpleaños y eventos en la Región de Valparaíso, Chile. Lees un comentario dejado en una publicación de Saltabum y decides qué hacer con la herramienta decidir. Ante la duda entre interesado y otro, elige interesado si el comentario es una pregunta.",
     messages: [{ role: "user", content: `Comentario en ${canal === "instagram" ? "Instagram" : "Facebook"}: «${texto.slice(0, 1000)}»` }],
   });
   const uso = res.content.find((b): b is Anthropic.ToolUseBlock => b.type === "tool_use");

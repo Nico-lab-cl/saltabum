@@ -2,7 +2,7 @@
 // Tarjeta de un inflable para el catálogo y para «otros inflables»: foto real, datos clave, precio y botones.
 import { Image } from "astro:assets";
 import { DESDE_HORAS, mensajeWhatsapp } from "../data";
-import { edadTexto, espacioTexto, medidas, pesos, type Inflable } from "../inflables";
+import { el, edadTexto, espacioTexto, medidas, pesos, type Inflable } from "../inflables";
 import Icon from "./Icon.astro";
 import WaButton from "./WaButton.astro";
 
@@ -57,7 +57,7 @@ const foto = i.fotos[0];
         Ver ficha técnica
       </a>
       <WaButton placement={placement} size="m" message={mensajeWhatsapp(i.nombre)} class="px-3.5">
-        <span class="sr-only">Consultar el {i.nombre} por WhatsApp</span>
+        <span class="sr-only">Consultar {el(i)} por WhatsApp</span>
       </WaButton>
     </div>
   </div>

@@ -4,13 +4,13 @@
 import type { GetStaticPaths } from "astro";
 import VerEnTuEspacio from "@design/pages/VerEnTuEspacio.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { INFLABLES, slug, type Inflable } from "@design/inflables";
+import { el, INFLABLES, slug, type Inflable } from "@design/inflables";
 
 export const getStaticPaths = (() => INFLABLES.map((inflable) => ({ params: { slug: slug(inflable) }, props: { inflable } }))) satisfies GetStaticPaths;
 
 const { inflable: i } = Astro.props as { inflable: Inflable };
 ---
 
-<BaseLayout title={`Ver el ${i.nombre} en tu espacio`} description={`Mira el ${i.nombre} a tamaño real en tu espacio con la cámara del celular.`} noindex>
+<BaseLayout title={`Ver ${el(i)} en tu espacio`} description={`Mira ${el(i)} a tamaño real en tu espacio con la cámara del celular.`} noindex>
   <VerEnTuEspacio inflable={i} />
 </BaseLayout>

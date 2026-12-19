@@ -2,7 +2,7 @@
 // Ficha técnica completa de un inflable, en texto (Google la lee y se ve bien en cualquier pantalla):
 // tabla de datos, plano con la zona de seguridad, qué trae, dónde se instala y normas de uso.
 import { DESDE_HORAS } from "../data";
-import { NORMAS, espacio, espacioTexto, edadTexto, metros, type Inflable } from "../inflables";
+import { del, dimensiones, NORMAS, espacio, espacioTexto, edadTexto, metros, type Inflable } from "../inflables";
 import Icon from "../components/Icon.astro";
 import TituloSeccion from "../components/TituloSeccion.astro";
 
@@ -12,9 +12,9 @@ interface Props {
 const { inflable: i } = Astro.props;
 const e = espacio(i);
 
-const FILAS = [
+const FILAS: { t: string; v: string; fuerte?: boolean }[] = [
   { t: "Categoría", v: i.categoria },
-  { t: "Dimensiones (largo × ancho × alto)", v: `${metros(i.medidas.largo)} m × ${metros(i.medidas.ancho)} m × ${metros(i.medidas.alto)} m` },
+  dimensiones(i),
   { t: "Área de seguridad", v: `${metros(i.seguridad)} metro alrededor del juego` },
   { t: "Superficie total requerida", v: `${metros(e.largo)} m × ${metros(e.ancho)} m`, fuerte: true },
   { t: "Capacidad máxima", v: `${i.capacidad} niños a la vez` },
@@ -42,7 +42,7 @@ const burbuja = "border-noche flex size-9 shrink-0 items-center justify-center r
       <TituloSeccion
         id="ficha-tecnica-titulo"
         eyebrow="Medidas y seguridad"
-        titulo={`Ficha técnica del ${i.nombre}`}
+        titulo={`Ficha técnica ${del(i)}`}
         bajada="Mide tu patio o salón y revisa que quepa con su metro de seguridad por lado"
       />
       {
@@ -84,10 +84,10 @@ const burbuja = "border-noche flex size-9 shrink-0 items-center justify-center r
           >
             <div class="border-exito bg-verde-burbuja relative rounded-2xl border-2 border-dashed" style={`aspect-ratio:${e.largo}/${e.ancho}`}>
               <div
-                class="border-noche bg-sol font-display absolute flex items-center justify-center rounded-lg border-2 text-center text-lg leading-5 font-semibold lg:text-xl"
+                class:list={["border-noche bg-sol font-display absolute flex items-center justify-center border-2 text-center text-lg leading-5 font-semibold lg:text-xl", i.redonda ? "rounded-full" : "rounded-lg"]}
                 style={`left:${plano.izq}%;top:${plano.arriba}%;width:${plano.ancho}%;height:${plano.alto}%`}
               >
-                {metros(i.medidas.largo)} × {metros(i.medidas.ancho)} m
+                {i.redonda ? `Ø ${metros(i.medidas.largo)} m` : `${metros(i.medidas.largo)} × ${metros(i.medidas.ancho)} m`}
               </div>
               <span class="text-exito absolute top-0 left-1/2 -translate-x-1/2 text-xs font-extrabold sm:text-sm" style={`height:${plano.arriba}%;display:flex;align-items:center`}>{metros(i.seguridad)} m</span>
               <span class="text-exito absolute top-1/2 left-0 -translate-y-1/2 text-center text-xs font-extrabold sm:text-sm" style={`width:${plano.izq}%`}>{metros(i.seguridad)} m</span>

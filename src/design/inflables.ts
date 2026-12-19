@@ -13,6 +13,10 @@ import f1Frente from "./assets/castillo-formula-1-frente.jpg";
 import f1Interior from "./assets/castillo-formula-1-interior.jpg";
 import f1Tobogan from "./assets/castillo-formula-1-tobogan.jpg";
 import f1Volante from "./assets/castillo-formula-1-volante.jpg";
+import camaFrente from "./assets/cama-elastica-frente.jpg";
+import camaSaltando from "./assets/cama-elastica-saltando.jpg";
+import camaNinos from "./assets/cama-elastica-ninos.jpg";
+import camaCerros from "./assets/cama-elastica-cerros.jpg";
 import { DESDE_HORAS, HORA_EXTRA, MODELO_3D, PRECIO_NORMAL, PRODUCTO } from "./data";
 import { METAS, PREGUNTAS_PAGINA, RUTAS, type Pregunta } from "./seo";
 
@@ -20,13 +24,15 @@ import { METAS, PREGUNTAS_PAGINA, RUTAS, type Pregunta } from "./seo";
 export type Foto = { src: ImageMetadata; alt: string; pos?: string };
 
 export type Inflable = {
-  id: "megatobogan" | "castillo-pirata" | "castillo-formula-1";
+  id: "megatobogan" | "castillo-pirata" | "castillo-formula-1" | "cama-elastica";
   ruta: string;
   nombre: string;
+  /** Nombre femenino («la Cama Elástica»): cambia el artículo en los textos. */
+  femenino?: boolean;
   /** Nombre corto para botones y filtros. */
   corto: string;
   /** Ícono del filtro rápido (galería y carrusel del inicio). */
-  icono: "tobogan" | "pirata" | "carrera";
+  icono: "tobogan" | "pirata" | "carrera" | "cama";
   /** Tipo corto para etiquetas y tarjetas. */
   tipo: string;
   /** Categoría tal como sale en la ficha técnica. */
@@ -37,6 +43,10 @@ export type Inflable = {
   /** Una línea que describe el juego (sin punto final). */
   resumen: string;
   medidas: { largo: number; ancho: number; alto: number };
+  /** Base redonda (largo = ancho = diámetro): el plano y los textos hablan de diámetro. */
+  redonda?: boolean;
+  /** No lleva soplador, así que no necesita enchufe. */
+  sinLuz?: boolean;
   /** Metros libres que pide por cada lado. */
   seguridad: number;
   capacidad: number;
@@ -71,14 +81,26 @@ export const NORMAS = [
 
 export const metros = (n: number) => n.toLocaleString("es-CL", { maximumFractionDigits: 1 });
 export const pesos = (n: number) => `$${n.toLocaleString("es-CL")}`;
-export const medidas = (i: Inflable) => `${metros(i.medidas.largo)} × ${metros(i.medidas.ancho)} × ${metros(i.medidas.alto)} m`;
-export const base = (i: Inflable) => `${metros(i.medidas.largo)} × ${metros(i.medidas.ancho)} m`;
+export const medidas = (i: Inflable) =>
+  i.redonda ? `${metros(i.medidas.largo)} m de diámetro y ${metros(i.medidas.alto)} m de alto` : `${metros(i.medidas.largo)} × ${metros(i.medidas.ancho)} × ${metros(i.medidas.alto)} m`;
+export const base = (i: Inflable) => (i.redonda ? `${metros(i.medidas.largo)} m de diámetro` : `${metros(i.medidas.largo)} × ${metros(i.medidas.ancho)} m`);
+/** Fila de dimensiones de la ficha técnica: título y valor. */
+export const dimensiones = (i: Inflable) =>
+  i.redonda
+    ? { t: "Dimensiones (diámetro × alto)", v: `${metros(i.medidas.largo)} m × ${metros(i.medidas.alto)} m` }
+    : { t: "Dimensiones (largo × ancho × alto)", v: `${metros(i.medidas.largo)} m × ${metros(i.medidas.ancho)} m × ${metros(i.medidas.alto)} m` };
 /** Superficie total que necesita, con el área de seguridad por lado. */
 export const espacio = (i: Inflable) => ({ largo: i.medidas.largo + 2 * i.seguridad, ancho: i.medidas.ancho + 2 * i.seguridad });
 export const espacioTexto = (i: Inflable) => {
   const e = espacio(i);
   return `${metros(e.largo)} × ${metros(e.ancho)} m`;
 };
+/** «el Megatobogán Arcoíris» o «la Cama Elástica». */
+export const el = (i: Pick<Inflable, "nombre" | "femenino">) => `${i.femenino ? "la" : "el"} ${i.nombre}`;
+/** «del Megatobogán Arcoíris» o «de la Cama Elástica». */
+export const del = (i: Pick<Inflable, "nombre" | "femenino">) => `${i.femenino ? "de la" : "del"} ${i.nombre}`;
+/** Con mayúscula inicial, para empezar un título. */
+export const El = (i: Pick<Inflable, "nombre" | "femenino">) => `${i.femenino ? "La" : "El"} ${i.nombre}`;
 export const edadTexto = (i: Inflable) => `${i.edad.desde} a ${i.edad.hasta} años`;
 
 /** Parte final de la ruta del inflable («castillo-pirata»), la misma en su página de realidad aumentada. */
@@ -165,6 +187,52 @@ const formula1: Omit<Inflable, "preguntas"> = {
   },
 };
 
+// Cama elástica: datos de la publicación de Instagram (3 × 3 m y 4 m de alto, $39.990 por 3 horas) y fotos del Seven Fest.
+const cama: Omit<Inflable, "preguntas"> = {
+  id: "cama-elastica",
+  ruta: RUTAS.camaElastica,
+  icono: "cama",
+  modelo: "/modelos/cama-elastica-v1.glb",
+  nombre: "Cama Elástica",
+  femenino: true,
+  redonda: true,
+  sinLuz: true,
+  corto: "Cama elástica",
+  tipo: "Cama elástica",
+  categoria: "Cama elástica con malla de protección",
+  titulo: "Arriendo de cama elástica con malla para cumpleaños y eventos",
+  destacado: "cama elástica",
+  resumen: "Cama elástica redonda con malla de protección alrededor, postes acolchados y escalera para subir",
+  medidas: { largo: 3, ancho: 3, alto: 4 },
+  seguridad: 1,
+  capacidad: 4,
+  edad: { desde: 4, hasta: 12 },
+  caracteristicas: ["Zona de salto", "Malla de protección", "Postes y borde acolchados", "Escalera de acceso"],
+  superficies: ["Pasto", "Tierra firme y pareja"],
+  precio: 39990,
+  pdf: "/fichas/ficha-tecnica-cama-elastica.pdf",
+  fotos: [
+    { src: camaSaltando, alt: "Niños saltando en la cama elástica de Saltabum en el Seven Fest del Jardín Botánico de Viña del Mar", pos: "50% 60%" },
+    { src: camaFrente, alt: "Cama elástica armada en el pasto, con la malla de protección, los postes verdes y la escalera", pos: "50% 62%" },
+    { src: camaNinos, alt: "Cuatro niños saltando dentro de la malla de la cama elástica", pos: "50% 62%" },
+    { src: camaCerros, alt: "Cama elástica en el pasto del Jardín Botánico de Viña del Mar, con los cerros detrás", pos: "50% 60%" },
+  ],
+  meta: {
+    title: "Arriendo de cama elástica en Viña y Valparaíso · Saltabum",
+    description: "Cama elástica con malla de protección para 4 niños de 4 a 12 años. $39.990 por 3 horas con despacho, montaje y retiro en la V Región.",
+  },
+};
+
+const camaPreguntas: Pregunta[] = [
+  {
+    q: "¿Cuánto mide la cama elástica?",
+    a: `Mide ${metros(cama.medidas.largo)} m de diámetro y ${metros(cama.medidas.alto)} m de alto con la malla. Con el metro de seguridad por lado necesita ${espacioTexto(cama as Inflable)} libres.`,
+  },
+  { q: "¿Cuántos niños pueden saltar a la vez?", a: `Hasta ${cama.capacidad} niños a la vez, de ${cama.edad.desde} a ${cama.edad.hasta} años, siempre con un adulto mirando.` },
+  { q: "¿Cuánto cuesta arrendarla?", a: `${pesos(cama.precio)} por ${DESDE_HORAS}, con despacho, montaje y retiro. Cada hora adicional cuesta ${HORA_EXTRA}.` },
+  { q: "¿Necesita electricidad?", a: "No. La cama elástica no lleva soplador, así que no hace falta enchufe. Solo pide un espacio plano en pasto o tierra firme." },
+];
+
 export const INFLABLES: Inflable[] = [
   {
     id: "megatobogan",
@@ -198,6 +266,7 @@ export const INFLABLES: Inflable[] = [
   },
   { ...pirata, preguntas: castilloPreguntas(pirata.nombre, pirata) },
   { ...formula1, preguntas: castilloPreguntas(formula1.nombre, formula1) },
+  { ...cama, preguntas: camaPreguntas },
 ];
 
 export const inflable = (id: Inflable["id"]) => INFLABLES.find((i) => i.id === id)!;

@@ -6,7 +6,7 @@
 // recién cuando la sección se acerca a la pantalla.
 import { getImage } from "astro:assets";
 import QRCode from "qrcode";
-import { CAMARA, INFLABLES, base, espacioTexto, metros, verEnTuEspacio, type Inflable } from "../inflables";
+import { el, del, CAMARA, INFLABLES, base, espacioTexto, metros, verEnTuEspacio, type Inflable } from "../inflables";
 import Cielo from "../components/Cielo.astro";
 import Icon from "../components/Icon.astro";
 import TituloSeccion from "../components/TituloSeccion.astro";
@@ -26,7 +26,7 @@ const MODELOS = await Promise.all(
     return {
       ...i,
       poster: (await getImage({ src: i.fotos[0].src, width: 1200, height: 800, fit: "cover", position: "center", format: "webp", quality: 80 })).src,
-      alt: `Modelo 3D del ${i.nombre} a tamaño real: ${base(i)} de base y ${metros(i.medidas.alto)} m de alto`,
+      alt: `Modelo 3D ${del(i)} a tamaño real: ${base(i)} de base y ${metros(i.medidas.alto)} m de alto`,
       enlace,
       qr: await QRCode.toString(enlace, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#1f2a5cff", light: "#ffffffff" } }),
     };
@@ -36,15 +36,15 @@ const primero = MODELOS.find((m) => m.id === inicial) ?? MODELOS[0];
 
 const medidas = (i: Inflable) =>
   [
-    { icon: "despacho", label: "Base", valor: base(i) },
+    { icon: "despacho", label: i.redonda ? "Diámetro" : "Base", valor: i.redonda ? `${metros(i.medidas.largo)} m` : base(i) },
     { icon: "alto", label: "Alto", valor: `${metros(i.medidas.alto)} m` },
     { icon: "capacidad", label: "Espacio libre", valor: espacioTexto(i) },
-    { icon: "electricidad", label: "Enchufe", valor: "A menos de 15 m" },
+    { icon: "electricidad", label: "Enchufe", valor: i.sinLuz ? "No necesita" : "A menos de 15 m" },
   ] as const;
 const REQUISITOS = [
   "Pasto o piso firme y parejo, sin ramas ni techos bajos encima",
-  "Un enchufe a menos de 15 m, consume menos de $2.000 por evento",
-  "Un acceso por donde entrar con el juego enrollado",
+  "Para los inflables, un enchufe a menos de 15 m (consume menos de $2.000 por evento)",
+  "Un acceso por donde entrar con el juego",
 ];
 ---
 
@@ -107,7 +107,7 @@ const REQUISITOS = [
 
         <WhatsAppLink
           placement="patio"
-          message="Hola, quiero saber qué inflable cabe en el lugar de mi evento. Les mando una foto. Vengo de saltabum.cl"
+          message="Hola, quiero saber qué juego cabe en el lugar de mi evento. Les mando una foto. Vengo de saltabum.cl"
           class="bounce border-noche bg-blanco text-noche shadow-pop inline-flex min-h-13 items-center justify-center rounded-full border-2 px-5 text-center leading-[21px] font-extrabold no-underline lg:self-start"
         >
           ¿Dudas? Mándanos una foto del lugar
@@ -160,7 +160,7 @@ const REQUISITOS = [
                 data-qr={m.enlace}
                 hidden={m.id !== primero.id}
                 role="img"
-                aria-label={`Código QR para ver el ${m.nombre} en tu espacio`}
+                aria-label={`Código QR para ver ${el(m)} en tu espacio`}
                 set:html={m.qr}
               />
             ))

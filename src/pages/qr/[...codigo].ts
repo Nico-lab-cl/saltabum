@@ -12,7 +12,7 @@ export const prerender = false;
 const CODIGO = /^[a-z0-9-]{1,40}$/;
 
 /** Inflables con página «ver en tu espacio», por la parte final de su ruta («castillo-pirata»). */
-const JUEGOS_3D = [RUTAS.megatobogan, RUTAS.castilloPirata, RUTAS.castilloFormula1].map((r) => r.split("/").filter(Boolean).pop()!);
+const JUEGOS_3D = [RUTAS.megatobogan, RUTAS.castilloPirata, RUTAS.castilloFormula1, RUTAS.camaElastica].map((r) => r.split("/").filter(Boolean).pop()!);
 
 // Lo que Cloudflare sabe de la conexión (por la IP, sin guardarla).
 interface DatosCf {

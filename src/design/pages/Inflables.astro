@@ -24,7 +24,7 @@ const COMPARAR: { t: string; v: (i: Inflable) => string; destacar?: boolean }[] 
   { t: "Capacidad máxima", v: (i) => `${i.capacidad} niños` },
   { t: "Edad recomendada", v: edadTexto },
   { t: "Zonas de juego", v: (i) => i.caracteristicas.join(", ") },
-  { t: "Pasto, cemento o interior", v: () => "Sí, los tres" },
+  { t: "Dónde se puede instalar", v: (i) => i.superficies.map((x, n) => (n ? x.toLowerCase() : x)).join(", ").replace(/, ([^,]*)$/, " o $1") },
   { t: `Precio por ${DESDE_HORAS}`, v: (i) => pesos(i.precio) },
 ];
 
@@ -60,7 +60,7 @@ const INCLUYE = [
   <Seccion titulo="Compara y elige según tu espacio" eyebrow="Ficha técnica" bajada="Mide tu patio o salón y revisa que quepa el juego con 1 metro de seguridad por lado" fondo="arena">
     <div class="border-noche bg-blanco shadow-pop-l overflow-x-auto rounded-[28px] border-2" role="region" aria-label="Tabla comparativa de inflables" tabindex="0">
       <table class="w-full min-w-[640px] text-left">
-        <caption class="sr-only">Medidas, espacio, capacidad, edad y precio de cada inflable</caption>
+        <caption class="sr-only">Medidas, espacio, capacidad, edad y precio de cada juego</caption>
         <thead>
           <tr class="border-noche border-b-2">
             <td class="w-[26%] p-4 lg:px-6"></td>
@@ -94,7 +94,7 @@ const INCLUYE = [
         <p class="font-display text-[26px] leading-8 font-semibold lg:text-3xl">¿No sabes si cabe en tu patio?</p>
         <p class="mt-1 font-semibold">Mándanos una foto con las medidas y te decimos cuál conviene</p>
       </div>
-      <WaButton placement="catalogo-comparar" size="l" message="Hola, quiero saber qué inflable cabe en mi patio, te mando una foto. Vengo de saltabum.cl" class="shrink-0">
+      <WaButton placement="catalogo-comparar" size="l" message="Hola, quiero saber qué juego cabe en mi patio, te mando una foto. Vengo de saltabum.cl" class="shrink-0">
         Enviar foto por WhatsApp
       </WaButton>
     </div>

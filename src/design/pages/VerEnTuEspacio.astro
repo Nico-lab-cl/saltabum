@@ -4,7 +4,7 @@
 // (WebXR o Scene Viewer en Android, Quick Look en iPhone) para poner el juego en el suelo a tamaño real. Si el celular
 // no lo permite, se avisa y queda el 3D. Abajo, enlaces a la misma página de los otros juegos.
 import { getImage } from "astro:assets";
-import { CAMARA, INFLABLES, base, metros, verEnTuEspacio, type Inflable } from "../inflables";
+import { el, del, CAMARA, INFLABLES, base, metros, verEnTuEspacio, type Inflable } from "../inflables";
 import Icon from "../components/Icon.astro";
 import WaButton from "../components/WaButton.astro";
 import Wordmark from "../components/Wordmark.astro";
@@ -36,7 +36,7 @@ const PASOS = [
   <main class="mx-auto flex w-full max-w-[720px] flex-1 flex-col gap-4 px-4 pt-5 pb-8">
     <div>
       <p class="text-xs font-extrabold tracking-[1.2px] uppercase">Realidad aumentada</p>
-      <h1 class="font-display mt-1 text-[32px] leading-9 font-semibold">Mira el {i.nombre} en tu espacio</h1>
+      <h1 class="font-display mt-1 text-[32px] leading-9 font-semibold">Mira {el(i)} en tu espacio</h1>
       <p class="mt-1.5">A tamaño real, {base(i)} de base y {metros(i.medidas.alto)} m de alto, con la cámara de tu celular</p>
     </div>
 
@@ -45,7 +45,7 @@ const PASOS = [
         data-visor-espacio
         src={i.modelo}
         poster={poster.src}
-        alt={`Modelo 3D del ${i.nombre} a tamaño real`}
+        alt={`Modelo 3D ${del(i)} a tamaño real`}
         loading="eager"
         reveal="auto"
         camera-controls
@@ -98,7 +98,7 @@ const PASOS = [
     <WaButton
       placement="ver-en-tu-espacio"
       size="l"
-      message={`Hola, quiero saber si el ${i.nombre} cabe en el lugar de mi evento. Les mando una foto. Vengo de saltabum.cl`}
+      message={`Hola, quiero saber si ${el(i)} cabe en el lugar de mi evento. Les mando una foto. Vengo de saltabum.cl`}
       class="mt-1 text-center leading-[22px]"
     >
       ¿Dudas? Mándanos una foto del lugar

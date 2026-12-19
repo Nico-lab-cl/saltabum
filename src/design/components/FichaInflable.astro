@@ -4,7 +4,7 @@
 // Precio en oferta: el normal va tachado en rojo y el de oferta enorme en noche, con el ahorro en un sello rojo.
 import { getImage } from "astro:assets";
 import { DESDE_HORAS, HORA_EXTRA, mensajeWhatsapp } from "../data";
-import { base, edadTexto, espacioTexto, metros, pesos, type Inflable } from "../inflables";
+import { del, base, edadTexto, espacioTexto, metros, pesos, type Inflable } from "../inflables";
 import Icon from "./Icon.astro";
 import WaButton from "./WaButton.astro";
 
@@ -30,7 +30,7 @@ const GALERIA = await Promise.all(
 const principal = GALERIA[0];
 const DATOS = [
   { label: "Edad", valor: edadTexto(i) },
-  { label: "Base", valor: base(i) },
+  i.redonda ? { label: "Diámetro", valor: `${metros(i.medidas.largo)} m` } : { label: "Base", valor: base(i) },
   { label: "Alto", valor: `${metros(i.medidas.alto)} m` },
   { label: "Espacio libre", valor: espacioTexto(i) },
   { label: "Capacidad", valor: `${i.capacidad} niños` },
@@ -53,7 +53,7 @@ const descuento = i.precioNormal ? Math.round(((i.precioNormal - i.precio) / i.p
 
     <div class="pointer-events-auto flex flex-col gap-2.5 lg:gap-3">
       <div class="border-noche bg-blanco shadow-pop relative aspect-[3/2] overflow-hidden rounded-[28px] border-2 lg:rounded-[36px]" data-galeria>
-        <button type="button" data-galeria-ampliar aria-label={`Ver la foto del ${i.nombre} en grande`} class="group/foto block size-full cursor-zoom-in">
+        <button type="button" data-galeria-ampliar aria-label={`Ver la foto ${del(i)} en grande`} class="group/foto block size-full cursor-zoom-in">
         <img
           data-galeria-principal
           src={principal.grande.src}
@@ -72,7 +72,7 @@ const descuento = i.precioNormal ? Math.round(((i.precioNormal - i.precio) / i.p
         </span>
         </button>
       </div>
-      <ul class="grid grid-cols-4 gap-2 lg:gap-3" aria-label={`Fotos del ${i.nombre}`}>
+      <ul class="grid grid-cols-4 gap-2 lg:gap-3" aria-label={`Fotos ${del(i)}`}>
         {
           GALERIA.map((g, n) => (
             <li>
@@ -83,7 +83,7 @@ const descuento = i.precioNormal ? Math.round(((i.precioNormal - i.precio) / i.p
                 data-srcset={g.grande.srcSet.attribute}
                 data-alt={g.alt}
                 data-pos={g.pos}
-                aria-label={`Ver foto ${n + 1} del ${i.nombre}`}
+                aria-label={`Ver foto ${n + 1} ${del(i)}`}
                 aria-pressed={n === 0 ? "true" : "false"}
                 class="border-noche bg-blanco aria-pressed:shadow-sol aria-pressed:border-[3px] block aspect-square w-full cursor-pointer overflow-hidden rounded-xl border-2 lg:rounded-2xl"
               >
@@ -105,7 +105,7 @@ const descuento = i.precioNormal ? Math.round(((i.precioNormal - i.precio) / i.p
 
     <!-- Celular: los datos clave en chips de una o dos líneas (la ficha era muy larga y ahí se iba un tercio de las
          visitas, según Clarity). Computador: las tarjetas completas. -->
-    <ul class="pointer-events-auto flex flex-wrap gap-1.5 lg:hidden" aria-label={`Datos del ${i.nombre}`}>
+    <ul class="pointer-events-auto flex flex-wrap gap-1.5 lg:hidden" aria-label={`Datos ${del(i)}`}>
       {
         DATOS.slice(0, 4).map((d) => (
           <li class="border-noche bg-crema rounded-full border-2 px-3 py-1 text-sm">
@@ -170,7 +170,7 @@ const descuento = i.precioNormal ? Math.round(((i.precioNormal - i.precio) / i.p
       </a>
       <WaButton placement="ficha" size="l" message={mensajeWhatsapp(i.nombre)} class="text-center leading-[22px]"><span class="lg:hidden">Consultar por WhatsApp</span><span class="hidden lg:inline">Consultar disponibilidad por WhatsApp</span></WaButton>
       <a href={enPagina ? "#ficha-tecnica" : i.ruta} class="text-noche inline-flex min-h-11 items-center gap-1 font-extrabold underline">
-        {enPagina ? "Ver ficha técnica completa" : `Ver ficha técnica del ${i.nombre}`}
+        {enPagina ? "Ver ficha técnica completa" : `Ver ficha técnica ${del(i)}`}
         <Icon name="flecha" size={18} strokeWidth={2.6} />
       </a>
     </div>

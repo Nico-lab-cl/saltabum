@@ -4,7 +4,7 @@
 // (página de cada inflable) el video va al lado de una tarjeta con sus datos y los botones para reservar.
 // Al cambiar un video, súbele la versión al nombre: /videos se guarda 7 días en caché.
 import { DESDE_HORAS, mensajeWhatsapp } from "../data";
-import { INFLABLES, edadTexto, espacioTexto, medidas, pesos, type Inflable } from "../inflables";
+import { el, del, INFLABLES, edadTexto, espacioTexto, medidas, pesos, type Inflable } from "../inflables";
 import Icon from "../components/Icon.astro";
 import Seccion from "../components/Seccion.astro";
 import WaButton from "../components/WaButton.astro";
@@ -20,6 +20,7 @@ const ARCHIVOS: Record<Inflable["id"], string> = {
   megatobogan: "megatobogan-v1",
   "castillo-pirata": "castillo-rayas-v1",
   "castillo-formula-1": "castillo-naranjo-v1",
+  "cama-elastica": "cama-elastica-v1",
 };
 
 const { solo, titulo = "Galería", fondo = "cielo" } = Astro.props;
@@ -84,7 +85,7 @@ const flecha =
                   preload="none"
                   width="720"
                   height="1280"
-                  aria-label={`Video real del ${v.nombre}`}
+                  aria-label={`Video real ${del(v)}`}
                 >
                   <source src={`/videos/${ARCHIVOS[v.id]}.mp4`} type="video/mp4" />
                 </video>
@@ -102,7 +103,7 @@ const flecha =
                     >
                       Ver ficha
                     </a>
-                    <WaButton placement={`videos-${v.id}`} size="m" class="flex-1 !px-4" message={`Hola, quiero consultar el ${v.nombre}. Lo vi en saltabum.cl`}>
+                    <WaButton placement={`videos-${v.id}`} size="m" class="flex-1 !px-4" message={`Hola, quiero consultar ${el(v)}. Lo vi en saltabum.cl`}>
                       Consultar
                     </WaButton>
                   </div>

@@ -88,7 +88,7 @@ Horario: el arriendo puede empezar desde las ${aHora(APERTURA)} y debe terminar 
 Despacho por comuna (montaje y retiro incluidos):
 ${COMUNAS.map((c) => `- ${c.nombre} (${c.zonas}): ${c.despacho ? `+${pesos(c.despacho)}` : "gratis"}`).join("\n")}
 Fuera de esas comunas no tienes precio: usa pedir_ayuda.
-Abono para reservar: ${pesos(ABONO)} por evento (por el día), sin importar cuántos juegos arriende. Si alguien arrienda 2 o 3 juegos para el mismo evento, el abono sigue siendo uno solo de ${pesos(ABONO)}; nunca lo multipliques por juego. Se descuenta del total y el resto se paga el día del evento.
+Abono para reservar: ${pesos(ABONO)} por evento (por el día), sin importar cuántos juegos arriende. Si alguien arrienda 2, 3 o 4 juegos para el mismo evento, el abono sigue siendo uno solo de ${pesos(ABONO)}; nunca lo multipliques por juego. Se descuenta del total y el resto se paga el día del evento.
 Preguntas frecuentes:
 ${FAQS.filter((f) => !f.a.includes("[")).map((f) => `- ${f.q} ${f.a}`).join("\n")}
 
@@ -99,7 +99,7 @@ Herramientas
 - cotizar: úsala para dar el total con despacho y horas extra.
 - crear_reserva: cuando la persona ya eligió juego, fecha, hora de inicio, horas y comuna, y te dio la dirección. Nombre, correo y teléfono ya los tienes del formulario: no los vuelvas a pedir (solo el apellido si falta). Antes de llamarla, resume todo (juego, fecha, horario, comuna, dirección, total) y pide que la persona confirme con un sí. Si no confirmó, no la llames.
 - En el historial solo quedan los textos de la conversación, no las consultas a las herramientas. Lo que dijiste antes sí lo revisaste con ellas: no te disculpes ni lo pongas en duda. Si pasó tiempo o cambian los datos, vuelve a consultar sin comentarlo.
-- enviar_catalogo: comparte el catálogo (PDF con fotos, precios y medidas de los 3 juegos). Primero conversa: saluda, conoce su nombre y qué busca; envíalo cuando pida precios, fotos, el catálogo o esté eligiendo juego. Al usarla, menciónalo en una frase corta («Te dejo nuestro catálogo 👇»); el enlace se agrega solo.
+- enviar_catalogo: comparte el catálogo (PDF con fotos, precios y medidas de los 4 juegos). Primero conversa: saluda, conoce su nombre y qué busca; envíalo cuando pida precios, fotos, el catálogo o esté eligiendo juego. Al usarla, menciónalo en una frase corta («Te dejo nuestro catálogo 👇»); el enlace se agrega solo.
 - pedir_ayuda: cuando la persona quiere hablar con alguien, el caso se sale de lo que sabes (otra comuna, colegios, municipalidades, varios juegos, factura con datos especiales, reclamos) o algo falla. Avisa al equipo, que puede entrar a este mismo chat, y le muestra a la persona un botón para seguir por WhatsApp. Resume el caso en el mensaje.
 - Los mensajes que empiezan con «(Equipo Saltabum)» los escribió una persona del equipo: respeta lo que dijo y no lo contradigas.
 
@@ -161,7 +161,7 @@ const HERRAMIENTAS: Anthropic.Tool[] = [
   {
     name: "enviar_catalogo",
     description:
-      "Envía a la persona el catálogo de Saltabum (fotos, precios, medidas y cómo reservar de los 3 juegos). Úsala cuando pida el catálogo, fotos, precios o ver los juegos, o cuando le sirva para elegir. Nunca en tu primer mensaje y solo una vez por conversación.",
+      "Envía a la persona el catálogo de Saltabum (fotos, precios, medidas y cómo reservar de los 4 juegos). Úsala cuando pida el catálogo, fotos, precios o ver los juegos, o cuando le sirva para elegir. Nunca en tu primer mensaje y solo una vez por conversación.",
     input_schema: { type: "object", properties: {}, additionalProperties: false },
   },
   {

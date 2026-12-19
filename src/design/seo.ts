@@ -8,6 +8,7 @@ export const RUTAS = {
   megatobogan: "/inflables/megatobogan-arcoiris/",
   castilloPirata: "/inflables/castillo-pirata/",
   castilloFormula1: "/inflables/castillo-formula-1/",
+  camaElastica: "/inflables/cama-elastica/",
   cumpleanos: "/arriendo-juegos-inflables-cumpleanos/",
   precios: "/precios-arriendo-juegos-inflables/",
   eventos: "/arriendo-inflables-eventos-empresas/",

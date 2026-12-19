@@ -10,7 +10,7 @@ import path from "node:path";
 
 const BASE = process.argv[2] ?? "http://localhost:4321";
 const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
-const INFLABLES = ["megatobogan-arcoiris", "castillo-pirata", "castillo-formula-1"];
+const INFLABLES = ["megatobogan-arcoiris", "castillo-pirata", "castillo-formula-1", "cama-elastica"];
 
 mkdirSync("public/fichas", { recursive: true });
 for (const slug of INFLABLES) {

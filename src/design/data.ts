@@ -9,8 +9,8 @@ export const PRODUCTO = {
   precio: "$69.990",
 };
 
-// Precio más bajo del catálogo (los castillos) y el bloque de horas. El Megatobogán va en promoción a PRODUCTO.precio.
-export const DESDE = "$49.990";
+// Precio más bajo del catálogo (la cama elástica) y el bloque de horas. El Megatobogán va en promoción a PRODUCTO.precio.
+export const DESDE = "$39.990";
 /** Precio normal del Megatobogán por el mismo bloque, se muestra tachado junto a la promoción. */
 export const PRECIO_NORMAL = "$100.000";
 export const DESDE_HORAS = "3 horas";
@@ -22,6 +22,7 @@ export const PRODUCTOS = [
   { id: "megatobogan", nombre: PRODUCTO.nombre, precio: Number(PRODUCTO.precio.replace(/\D/g, "")) },
   { id: "castillo-pirata", nombre: "Castillo Pirata", precio: 49990 },
   { id: "castillo-formula-1", nombre: "Castillo Fórmula 1", precio: 49990 },
+  { id: "cama-elastica", nombre: "Cama Elástica", precio: 39990 },
 ] as const;
 /** Abono para reservar, en pesos. */
 export const ABONO = 20000;
