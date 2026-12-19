@@ -34,6 +34,7 @@ const INCLUYE = [
   { icon: "calendario", t: "+15 eventos en la V Región", d: "Cumpleaños, colegios y empresas que ya saltaron con nosotros" },
   { icon: "puntual", t: `${DESDE_HORAS} de juego`, d: `Y cada hora adicional por ${HORA_EXTRA}` },
 ] as const;
+import PromoVerano from "../sections/PromoVerano.astro";
 ---
 
 <PaginaSeo migas={migas}>
@@ -44,6 +45,7 @@ const INCLUYE = [
     destacado="V Región"
     placement="inflables-hero"
   />
+  <PromoVerano />
 
   <Seccion titulo="Nuestros juegos inflables" eyebrow="Elige tu inflable" bajada="Cada juego tiene su ficha técnica con medidas, espacio que necesita, capacidad y edad" fondo="blanco">
     <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">

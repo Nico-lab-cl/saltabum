@@ -1,6 +1,6 @@
 ---
 // /precios-arriendo-juegos-inflables/ — pillar de precios: arriendo, hora adicional, despacho y ejemplos de total.
-import { COMUNAS, DESDE, DESDE_HORAS, HORA_EXTRA, PRODUCTOS } from "../data";
+import { COMUNAS, DESDE, DESDE_HORAS, HORA_EXTRA, PRODUCTOS, PROMOS, PROMO_TEMPORADA } from "../data";
 import { INFLABLES, espacioTexto, pesos } from "../inflables";
 import { RUTAS, type Pregunta } from "../seo";
 import CtaFinal from "../components/CtaFinal.astro";
@@ -28,6 +28,7 @@ const EJEMPLOS = [
   { caso: "Evento de 5 horas en Valparaíso", detalle: "Arriendo base, 2 horas adicionales, despacho gratis", total: base + extra * 2 },
 ];
 const INCLUYE = ["Despacho según comuna", "Montaje en 30 minutos", "Juegos revisados antes de cada evento", "Retiro al terminar"];
+import PromoVerano from "../sections/PromoVerano.astro";
 ---
 
 <PaginaSeo migas={migas}>
@@ -39,6 +40,7 @@ const INCLUYE = ["Despacho según comuna", "Montaje en 30 minutos", "Juegos revi
     placement="precios-hero"
     mensaje="Hola, quiero cotizar el arriendo de un juego inflable. Vengo de saltabum.cl"
   />
+  <PromoVerano />
 
   <Seccion titulo="Cuánto cuesta arrendar un juego inflable" fondo="blanco">
     <div class="border-noche overflow-x-auto rounded-[24px] border-2">
@@ -56,6 +58,18 @@ const INCLUYE = ["Despacho según comuna", "Montaje en 30 minutos", "Juegos revi
                   {i.precioNormal && <span class="text-noche-suave text-sm">Precio normal <s>{pesos(i.precioNormal)}</s></span>}
                 </td>
                 <td class="p-4">Bloque de {DESDE_HORAS}{i.precioNormal ? ", precio de promoción" : ""} · necesita {espacioTexto(i)}</td>
+              </tr>
+            ))
+          }
+          {
+            PROMOS.map((p) => (
+              <tr class="border-noche/10 bg-rojo-suave border-t">
+                <td class="p-4 font-bold">{p.nombre}<span class="text-rojo-texto block text-xs font-extrabold tracking-[1px] uppercase">{PROMO_TEMPORADA}</span></td>
+                <td class="p-4">
+                  <span class="font-display text-rojo-texto block text-2xl font-bold">{pesos(p.precio)}</span>
+                  <span class="text-noche-suave text-sm">Por separado <s>{pesos(p.juegos.reduce((s, j) => s + (PRODUCTOS.find((x) => x.id === j)?.precio ?? 0), 0))}</s></span>
+                </td>
+                <td class="p-4">Los dos juegos por {DESDE_HORAS}, solo arriendo · despacho y horas extra aparte</td>
               </tr>
             ))
           }

@@ -7,7 +7,7 @@
 // Reglas y precios: src/lib/reservas.ts. Datos y envío: src/lib/client/reservas.ts.
 import WhatsAppLink from "@/components/core/WhatsAppLink.astro";
 import { APERTURA, CIERRE, HORAS_BASE, HORAS_EXTRA_MAX, REGION, aHora, pesos } from "@/lib/reservas";
-import { ABONO, COMUNAS, HORA_EXTRA, PRODUCTOS } from "../data";
+import { ABONO, COMUNAS, HORA_EXTRA, PRODUCTOS, PROMOS, PROMO_TEMPORADA } from "../data";
 import { INFLABLES } from "../inflables";
 import Icon from "../components/Icon.astro";
 import Rayos from "../components/Rayos.astro";
@@ -22,6 +22,8 @@ const PASOS = [
   { id: "datos", nombre: "Tus datos" },
 ] as const;
 const variosJuegos = PRODUCTOS.length > 1;
+/** Precio de los juegos de una promo por separado, para mostrar cuánto se ahorra. */
+const precioSeparado = (juegos: readonly string[]) => juegos.reduce((s, j) => s + (PRODUCTOS.find((p) => p.id === j)?.precio ?? 0), 0);
 
 interface Props {
   /** Juego que aparece elegido al abrir la agenda (en la página de cada inflable). */
@@ -141,6 +143,19 @@ const botonRedondo =
                           <span class="text-xs leading-4 font-bold opacity-80 lg:text-[13px]">{pesos(i.precio)}</span>
                           <span data-juego-estado={i.id} class="text-[11px] leading-4 font-extrabold lg:text-xs">Elige un día</span>
                         </span>
+                      </label>
+                    ))}
+                  </div>
+                  <p class={`${etiqueta} mt-2.5 mb-1.5 flex items-center gap-1.5`}><Icon name="estrella" size={16} strokeWidth={2.6} class="text-rojo-texto" />{PROMO_TEMPORADA}, dos juegos juntos</p>
+                  <div class="grid grid-cols-2 gap-2">
+                    {PROMOS.map((p) => (
+                      <label class="border-rojo has-checked:bg-noche has-checked:text-crema has-checked:border-noche has-checked:shadow-sol bg-rojo-suave has-disabled:border-noche/25 has-disabled:bg-arena has-disabled:text-noche-suave relative flex min-h-[72px] min-w-0 cursor-pointer flex-col justify-center gap-0.5 rounded-xl border-2 px-3 py-1.5 has-disabled:cursor-not-allowed has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-azul-texto">
+                        <input type="radio" name="producto" value={p.id} checked={p.id === juego} class="sr-only" data-producto />
+                        <span class="truncate text-[13px] leading-4 font-extrabold lg:text-[15px] lg:leading-5">{p.corto}</span>
+                        <span class="text-xs leading-4 font-bold lg:text-[13px]">
+                          {pesos(p.precio)} <s class="opacity-70">{pesos(precioSeparado(p.juegos))}</s>
+                        </span>
+                        <span data-juego-estado={p.id} class="text-[11px] leading-4 font-extrabold lg:text-xs">Elige un día</span>
                       </label>
                     ))}
                   </div>
@@ -375,7 +390,8 @@ const botonRedondo =
     etiquetaHorario,
     iniciosPosibles,
     pesos,
-    valorHoraExtra,
+    juegosReserva,
+    nombreReserva,
   } from "@/lib/reservas";
   import { PRODUCTOS } from "../data";
 
@@ -619,7 +635,7 @@ const botonRedondo =
     function actualizar() {
       const extra = horas - HORAS_BASE;
       setTexto("[data-horas]", String(horas));
-      setTexto("[data-horas-extra]", extra ? `+${extra} hora${extra > 1 ? "s" : ""}, ${pesos(extra * valorHoraExtra(producto()))}` : "Sin horas extra");
+      setTexto("[data-horas-extra]", extra ? `+${extra} hora${extra > 1 ? "s" : ""}, ${pesos(calcularPrecio(producto(), horas).extras)}` : "Sin horas extra");
       btnMenos.disabled = horas <= HORAS_BASE;
       btnMas.disabled = horas >= HORAS_BASE + HORAS_EXTRA_MAX;
 
@@ -631,7 +647,7 @@ const botonRedondo =
           el.textContent = valor ?? vacio;
           el.toggleAttribute("data-vacio", !valor);
         });
-      res("juego", `${PRODUCTOS.find((x) => x.id === producto())?.nombre ?? ""}`);
+      res("juego", nombreReserva(producto()));
       res("fecha", dia && fechaLarga.format(aFecha(dia)));
       res("fecha-corta", dia && sinPunto(fechaCorta.format(aFecha(dia))));
       res("horario", horario && `${horario} · ${horas} horas`);
@@ -711,6 +727,13 @@ const botonRedondo =
         actualizar();
       }),
     );
+    // Enlace desde otra página con ?juego=<id> (por ejemplo «Reservar promo»): deja ese juego o promo elegido.
+    const pedido = new URL(location.href).searchParams.get("juego");
+    const radioPedido = pedido ? $$<HTMLInputElement>("input[type=radio][data-producto]").find((r) => r.value === pedido) : undefined;
+    if (radioPedido && !radioPedido.checked) {
+      radioPedido.checked = true;
+      radioPedido.dispatchEvent(new Event("change", { bubbles: true }));
+    }
     $<HTMLButtonElement>("[data-otra]").addEventListener("click", () => {
       form.reset();
       dia = undefined;
@@ -769,7 +792,7 @@ const botonRedondo =
 
       if (r.ok) {
         const fin = desde + horas * 60;
-        disp?.ocupados.push({ fecha, producto: juego, inicio: desde, fin });
+        for (const j of juegosReserva(juego)) disp?.ocupados.push({ fecha, producto: j, inicio: desde, fin });
         const total = calcularPrecio(juego, horas, c).total;
         const lugar = [txt("direccion"), txt("depto"), txt("ciudad") || c].filter(Boolean).join(", ");
         const detalle = `${fechaLarga.format(aFecha(fecha))}, de ${etiquetaHorario(desde, fin)} en ${lugar}, total ${pesos(total)}`;

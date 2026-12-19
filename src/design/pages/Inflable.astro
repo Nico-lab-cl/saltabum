@@ -12,6 +12,7 @@ import Agenda from "../sections/Agenda.astro";
 import Ficha from "../sections/Ficha.astro";
 import FichaTecnica from "../sections/FichaTecnica.astro";
 import Patio from "../sections/Patio.astro";
+import PromoVerano from "../sections/PromoVerano.astro";
 import Videos from "../sections/Videos.astro";
 
 interface Props {
@@ -33,6 +34,7 @@ const otros = INFLABLES.filter((o) => o.id !== i.id);
     precio={pesos(i.precio)}
   />
   <Ficha inflable={i} enPagina />
+  <PromoVerano juego={i.id} conAgenda />
   <FichaTecnica inflable={i} />
   <Videos solo={[i.id]} titulo={`${El(i)} en video`} />
   <Patio inicial={i.id} />

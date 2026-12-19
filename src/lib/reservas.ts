@@ -3,7 +3,7 @@
 // (HORAS_BASE más hasta HORAS_EXTRA_MAX adicionales) y la comuna para el despacho. Entre un evento y otro del mismo
 // juego quedan MARGEN minutos libres para retirar, trasladar y volver a montar.
 import { z } from "zod";
-import { ABONO, COMUNAS, HORA_EXTRA, PRODUCTOS } from "@design/data";
+import { ABONO, COMUNAS, HORA_EXTRA, PRODUCTOS, PROMOS } from "@design/data";
 
 export const ZONA_HORARIA = "America/Santiago";
 
@@ -27,6 +27,17 @@ export { ABONO };
 
 export type ProductoId = (typeof PRODUCTOS)[number]["id"];
 const PRODUCTO_IDS = PRODUCTOS.map((p) => p.id) as [ProductoId, ...ProductoId[]];
+export type PromoId = (typeof PROMOS)[number]["id"];
+/** Lo que se puede reservar en la web: un juego o una promo (varios juegos juntos). */
+const RESERVABLE_IDS = [...PRODUCTO_IDS, ...PROMOS.map((p) => p.id)] as [ProductoId | PromoId, ...(ProductoId | PromoId)[]];
+export const promo = (id: string) => PROMOS.find((p) => p.id === id);
+/** Juegos que ocupa una reserva: el mismo juego o los de la promo. */
+export const juegosReserva = (id: string): string[] => [...(promo(id)?.juegos ?? [id])];
+/** Nombre para mostrar de un juego o una promo. */
+export const nombreReserva = (id: string) => promo(id)?.nombre ?? PRODUCTOS.find((p) => p.id === id)?.nombre ?? id;
+/** Promo que calza justo con estos juegos (el panel la usa para sugerir el total). */
+export const promoDeJuegos = (juegos: readonly string[]) =>
+  PROMOS.find((p) => p.juegos.length === juegos.length && p.juegos.every((j) => juegos.includes(j)));
 const COMUNA_NOMBRES = COMUNAS.map((c) => c.nombre) as [string, ...string[]];
 
 /** Fecha de hoy en Chile, formato YYYY-MM-DD. */
@@ -78,15 +89,17 @@ export interface Ocupado {
 /** ¿El juego está libre ese día de `inicio` por `horas` horas, contando el margen entre eventos? */
 export function estaLibre(fecha: string, producto: string, inicio: number, horas: number, ocupados: readonly Ocupado[]): boolean {
   const fin = inicio + horas * 60;
+  const juegos = juegosReserva(producto);
   return !ocupados.some(
-    (o) => o.fecha === fecha && (o.producto === producto || o.producto === "todos") && inicio < o.fin + MARGEN && fin + MARGEN > o.inicio,
+    (o) => o.fecha === fecha && (juegos.includes(o.producto) || o.producto === "todos") && inicio < o.fin + MARGEN && fin + MARGEN > o.inicio,
   );
 }
 
 /** Desglose del precio en pesos. `comuna` puede faltar mientras el cliente no la elige. */
 export function calcularPrecio(producto: string, horas: number, comuna?: string) {
-  const base = PRODUCTOS.find((p) => p.id === producto)?.precio ?? PRODUCTOS[0].precio;
-  const extras = Math.max(0, horas - HORAS_BASE) * valorHoraExtra(producto);
+  // Una promo cobra su precio de arriendo y la hora extra de cada uno de sus juegos.
+  const base = promo(producto)?.precio ?? PRODUCTOS.find((p) => p.id === producto)?.precio ?? PRODUCTOS[0].precio;
+  const extras = Math.max(0, horas - HORAS_BASE) * juegosReserva(producto).reduce((s, j) => s + valorHoraExtra(j), 0);
   const despacho = COMUNAS.find((c) => c.nombre === comuna)?.despacho ?? 0;
   return { base, extras, despacho, total: base + extras + despacho };
 }
@@ -115,7 +128,7 @@ export const REGION = "Valparaíso";
 export const reservaSchema = z
   .object({
     fecha: fechaISO,
-    producto: z.enum(PRODUCTO_IDS),
+    producto: z.enum(RESERVABLE_IDS),
     inicio: hora,
     horas: z.number().int().min(HORAS_BASE).max(HORAS_BASE + HORAS_EXTRA_MAX),
     nombre: z.string().trim().min(2, "Ingresa tu nombre").max(120),

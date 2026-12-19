@@ -257,7 +257,7 @@ const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 </style>
 
 <script>
-  import { ABONO, aHora, aMinutos, calcularPrecio, etiquetaHorario, HORAS_BASE, hoyChile, MARGEN, pesos } from "@/lib/reservas";
+  import { ABONO, aHora, aMinutos, calcularPrecio, etiquetaHorario, HORAS_BASE, hoyChile, MARGEN, pesos, promoDeJuegos } from "@/lib/reservas";
   import { PRODUCTOS } from "@design/data";
 
   type Fila = {
@@ -728,6 +728,9 @@ const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
     if (!juegos.length) return 0;
     // Cada juego con su valor y sus horas adicionales; el despacho se cobra una vez.
     const despacho = calcularPrecio(juegos[0], horas, campoF("comuna").value || undefined).despacho;
+    // Si los juegos son los de una promo de verano, va el precio de la promo.
+    const promo = promoDeJuegos(juegos);
+    if (promo) return calcularPrecio(promo.id, horas).base + calcularPrecio(promo.id, horas).extras + despacho;
     return juegos.reduce((s, j) => s + calcularPrecio(j, horas).base + calcularPrecio(j, horas).extras, despacho);
   }
 

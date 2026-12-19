@@ -25,6 +25,16 @@ export const PRODUCTOS = [
   { id: "castillo-formula-1", nombre: "Castillo Fórmula 1", precio: 49990, horaExtra: EXTRA },
   { id: "cama-elastica", nombre: "Cama Elástica", precio: 39990, horaExtra: 10000 },
 ] as const;
+/**
+ * Promociones de verano: dos juegos juntos por un precio de arriendo (despacho y horas extra aparte).
+ * En la agenda se reservan como una opción más y ocupan los dos juegos.
+ */
+export const PROMOS = [
+  { id: "promo-megatobogan-cama", nombre: "Megatobogán + Cama Elástica", corto: "Mega + Cama", juegos: ["megatobogan", "cama-elastica"], precio: 100000 },
+  { id: "promo-pirata-cama", nombre: "Castillo Pirata + Cama Elástica", corto: "Pirata + Cama", juegos: ["castillo-pirata", "cama-elastica"], precio: 80000 },
+] as const;
+export const PROMO_TEMPORADA = "Promo de verano";
+
 /** Abono para reservar, en pesos. */
 export const ABONO = 20000;
 
@@ -99,7 +109,9 @@ export const TONO_BG: Record<Comuna["tono"], string> = {
 export function mensajeWhatsapp(juego: string, comuna?: string, fecha?: string): string {
   const donde = comuna ? ` para ${comuna}` : "";
   const cuando = fecha ? ` ${fecha}` : "";
-  return `Hola, quiero consultar la disponibilidad del ${juego}${donde}${cuando}. Vengo de saltabum.cl`;
+  // La Cama Elástica es femenina: «de la Cama Elástica».
+  const del = /^cama/i.test(juego) ? "de la" : "del";
+  return `Hola, quiero consultar la disponibilidad ${del} ${juego}${donde}${cuando}. Vengo de saltabum.cl`;
 }
 
 export const CHAT = [

@@ -25,6 +25,7 @@ const PASOS = [
   { t: "Llegamos, montamos y anclamos", d: "En 30 minutos, antes de que lleguen los invitados" },
   { t: "Los niños saltan y retiramos", d: `${DESDE_HORAS} de juego y cada hora adicional por ${HORA_EXTRA}` },
 ];
+import PromoVerano from "../sections/PromoVerano.astro";
 ---
 
 <PaginaSeo migas={migas}>
@@ -36,6 +37,7 @@ const PASOS = [
     placement="cumpleanos-hero"
     mensaje="Hola, quiero arrendar un juego inflable para un cumpleaños. Vengo de saltabum.cl"
   />
+  <PromoVerano conAgenda />
 
   <Seccion titulo="Un cumpleaños sin preocupaciones" eyebrow="Así funciona" fondo="blanco">
     <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

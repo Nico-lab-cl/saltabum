@@ -1,0 +1,118 @@
+---
+// Promo de verano: dos juegos juntos por un precio de arriendo (PROMOS en data.ts). Fondo de rayos de sol, una tarjeta
+// por promo con las fotos reales de los dos juegos, el precio de oferta en rojo con el normal tachado y el sello
+// «Ahorras». «Reservar promo» deja la promo elegida en la agenda (en esta página o en la del inicio).
+import { Image } from "astro:assets";
+import { DESDE_HORAS, PROMOS, PROMO_TEMPORADA } from "../data";
+import { inflable, pesos, type Inflable } from "../inflables";
+import Icon from "../components/Icon.astro";
+import Rayos from "../components/Rayos.astro";
+import TituloSeccion from "../components/TituloSeccion.astro";
+import WaButton from "../components/WaButton.astro";
+
+interface Props {
+  /** Solo las promos que traen este juego (en la página de cada juego). */
+  juego?: Inflable["id"];
+  /** La página tiene la agenda: «Reservar promo» baja a ella en vez de ir al inicio. */
+  conAgenda?: boolean;
+}
+const { juego, conAgenda = false } = Astro.props;
+/** Encuadre de la foto en la mitad de la tarjeta (el Pirata se reconoce por la cara del capitán). */
+const ENCUADRE: Partial<Record<Inflable["id"], string>> = { "castillo-pirata": "74% 40%" };
+/** Qué foto de cada juego va en la tarjeta (la Cama Elástica se ve mejor de frente, con la malla y la escalera). */
+const FOTO: Partial<Record<Inflable["id"], number>> = { "cama-elastica": 1 };
+
+const foto = (i: Inflable) => i.fotos[FOTO[i.id] ?? 0] ?? i.fotos[0];
+
+const promos = PROMOS.filter((p) => !juego || (p.juegos as readonly string[]).includes(juego)).map((p) => {
+  const juegos = p.juegos.map((id) => inflable(id));
+  const separado = juegos.reduce((s, i) => s + i.precio, 0);
+  return { ...p, juegos, separado, ahorro: separado - p.precio, ninos: juegos.reduce((s, i) => s + i.capacidad, 0) };
+});
+---
+
+{
+  promos.length > 0 && (
+    <section id="promo-verano" aria-labelledby="promo-verano-titulo" class="border-noche bg-sol text-noche relative isolate overflow-hidden border-b-2">
+      <Rayos x="88%" y="8%" />
+      <div class="mx-auto flex max-w-[1320px] flex-col gap-6 px-4 py-10 lg:gap-8 lg:px-10 lg:py-16">
+        <TituloSeccion
+          id="promo-verano-titulo"
+          eyebrow={`${PROMO_TEMPORADA} · solo esta temporada`}
+          titulo="Dos juegos juntos, más diversión por menos"
+          bajada="Suma la Cama Elástica al Megatobogán o al Castillo Pirata y paga un solo precio por las 3 horas de arriendo"
+        />
+
+        <ul class:list={["grid gap-6 lg:gap-8", promos.length > 1 && "md:grid-cols-2"]}>
+          {
+            promos.map((p) => (
+              <li class="border-noche bg-blanco shadow-pop-l relative flex flex-col overflow-hidden rounded-[28px] border-2">
+                <div class="border-noche relative grid h-[210px] grid-cols-2 border-b-2 sm:h-[250px] lg:h-[280px]">
+                  {p.juegos.map((i, n) => (
+                    <div class:list={["relative overflow-hidden", n > 0 && "border-noche border-l-2"]}>
+                      <Image
+                        src={foto(i).src}
+                        alt={foto(i).alt}
+                        widths={[320, 480, 640]}
+                        sizes="(min-width: 1024px) 320px, (min-width: 768px) 24vw, 48vw"
+                        class="size-full object-cover"
+                        style={`object-position:${ENCUADRE[i.id] ?? foto(i).pos ?? "50% 50%"}`}
+                      />
+                      <span class="border-noche bg-blanco absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border-2 px-3 py-1 text-[13px] leading-4 font-extrabold whitespace-nowrap">
+                        {i.corto}
+                      </span>
+                    </div>
+                  ))}
+                  <span
+                    aria-hidden="true"
+                    class="border-noche bg-sol font-display shadow-pop absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 text-[34px] leading-none font-bold lg:size-16 lg:text-[40px]"
+                  >
+                    +
+                  </span>
+                  <span class="bg-rojo-texto text-crema border-noche absolute top-3 left-3 flex items-center gap-1.5 rounded-full border-2 px-3 py-1 text-xs font-extrabold tracking-[1px] uppercase">
+                    <Icon name="estrella" size={14} strokeWidth={2.8} />
+                    {PROMO_TEMPORADA}
+                  </span>
+                </div>
+
+                <div class="flex flex-1 flex-col gap-4 p-5 lg:p-7">
+                  <div>
+                    <h3 class="font-display text-[26px] leading-[30px] font-semibold lg:text-[32px] lg:leading-[36px]">{p.nombre}</h3>
+                    <p class="text-noche-suave mt-1 font-semibold">Hasta {p.ninos} niños jugando a la vez · arriendo por {DESDE_HORAS}</p>
+                  </div>
+
+                  <div class="border-rojo bg-rojo-suave relative mt-auto rounded-2xl border-2 px-4 pt-4 pb-3.5">
+                    <span class="border-noche bg-sol absolute -top-4 right-4 rotate-3 rounded-full border-2 px-3 py-1 text-sm font-extrabold">Ahorras {pesos(p.ahorro)}</span>
+                    <p class="flex items-baseline gap-2">
+                      <span class="text-sm font-extrabold uppercase">Por separado</span>
+                      <s class="text-rojo-texto font-display text-[22px] leading-7 font-bold decoration-[3px]">{pesos(p.separado)}</s>
+                    </p>
+                    <p class="flex flex-wrap items-baseline gap-x-2.5">
+                      <span class="text-rojo-texto font-display text-[54px] leading-[58px] font-bold lg:text-[64px] lg:leading-[68px]">{pesos(p.precio)}</span>
+                      <span class="font-extrabold">por {DESDE_HORAS}</span>
+                    </p>
+                    <p class="text-noche-suave mt-1 text-sm leading-5">Valor solo del arriendo de los dos juegos. El despacho va según tu comuna y cada hora extra se suma por juego</p>
+                  </div>
+
+                  <div class="flex flex-col gap-2.5 sm:flex-row md:flex-col xl:flex-row">
+                    <a
+                      href={conAgenda ? "#reservar" : `/?juego=${p.id}#reservar`}
+                      data-reservar-juego={p.id}
+                      class="bounce border-noche bg-noche text-crema shadow-pop inline-flex min-h-14 flex-1 items-center justify-center gap-2.5 rounded-full border-2 px-6 text-[17px] font-extrabold no-underline"
+                    >
+                      <Icon name="calendario" size={22} />
+                      Reservar promo
+                    </a>
+                    <WaButton placement={`promo-${p.id}`} size="l" message={`Hola, quiero la ${PROMO_TEMPORADA.toLowerCase()} ${p.nombre}. Vengo de saltabum.cl`} class="flex-1 text-center leading-[22px]">
+                      Consultar por WhatsApp
+                    </WaButton>
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  )
+}

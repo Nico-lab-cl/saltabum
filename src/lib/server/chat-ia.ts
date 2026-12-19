@@ -5,7 +5,7 @@
 // y los pedidos de ayuda se avisan al grupo de WhatsApp del equipo (chat-avisos.ts).
 import Anthropic from "@anthropic-ai/sdk";
 import { ANTHROPIC_API_KEY, CRM_WEBHOOK_SECRET, CRM_WEBHOOK_URL } from "astro:env/server";
-import { ABONO, COMUNAS, FAQS, PRODUCTO, PRODUCTOS } from "@design/data";
+import { ABONO, COMUNAS, FAQS, PRODUCTO, PRODUCTOS, PROMOS } from "@design/data";
 import {
   aHora,
   aMinutos,
@@ -18,7 +18,9 @@ import {
   HORAS_EXTRA_MAX,
   hoyChile,
   iniciosPosibles,
+  juegosReserva,
   MARGEN,
+  nombreReserva,
   pesos,
   rangoReservable,
   REGION,
@@ -54,7 +56,7 @@ export interface RespuestaChat {
 /** Catálogo en PDF (public/catalogo.pdf). En Instagram y la web va como enlace; en Messenger también como archivo. */
 export const CATALOGO_PDF = "https://saltabum.cl/catalogo.pdf";
 
-const PRODUCTO_IDS = PRODUCTOS.map((p) => p.id);
+const PRODUCTO_IDS = [...PRODUCTOS.map((p) => p.id), ...PROMOS.map((p) => p.id)];
 const COMUNA_NOMBRES = COMUNAS.map((c) => c.nombre);
 
 // Instrucciones fijas (se guardan en caché entre conversaciones). Nada que cambie por día o por cliente va aquí.
@@ -81,6 +83,9 @@ Cómo escribir
 Lo que sabes (no inventes nada fuera de esto)
 Juegos que se pueden reservar, cada uno con su propia agenda:
 ${PRODUCTOS.map((p) => `- ${p.nombre} (id ${p.id}): ${pesos(p.precio)} por ${HORAS_BASE} horas, hora extra ${pesos(p.horaExtra)}`).join("\n")}
+Promociones de verano (dos juegos juntos, se reservan con su id y ocupan los dos juegos; el precio es solo el arriendo de ${HORAS_BASE} horas, el despacho y las horas extra de cada juego van aparte):
+${PROMOS.map((p) => `- ${p.nombre} (id ${p.id}): ${pesos(p.precio)} en vez de ${pesos(p.juegos.reduce((s, j) => s + (PRODUCTOS.find((x) => x.id === j)?.precio ?? 0), 0))}`).join("\n")}
+Si alguien quiere el Megatobogán o el Castillo Pirata, o pregunta por dos juegos, ofrece la promo de verano con la Cama Elástica.
 El ${PRODUCTO.nombre} es para niños de ${PRODUCTO.edad}, mide ${PRODUCTO.base} de base y ${PRODUCTO.alto} de alto, y necesita ${PRODUCTO.espacioLibre} libres. Su precio normal es $100.000 y hoy está en promoción a ${PRODUCTO.precio}. De los castillos no tienes medidas: si preguntan, ofrece que el equipo lo confirme por WhatsApp.
 Horas extra: el valor de cada juego (arriba), hasta ${HORAS_EXTRA_MAX} extra (máximo ${HORAS_BASE + HORAS_EXTRA_MAX} horas).
 Horario: el arriendo puede empezar desde las ${aHora(APERTURA)} y debe terminar a más tardar a las ${aHora(CIERRE)}, con inicios cada 30 minutos. Se reserva desde mañana en adelante, nunca para el mismo día.
@@ -180,7 +185,7 @@ const HERRAMIENTAS: Anthropic.Tool[] = [
   },
 ];
 
-const nombreJuego = (id: string) => PRODUCTOS.find((p) => p.id === id)?.nombre ?? id;
+const nombreJuego = nombreReserva;
 
 /** Fecha de hoy y del rango reservable, para que la IA entienda «el sábado» o «el 15». Cambia cada día. */
 function contextoDelDia(): string {
@@ -229,7 +234,8 @@ async function verDisponibilidad(e: { fecha?: string; producto?: string; horas?:
   if (!e.fecha || e.fecha < desde || e.fecha > hasta) return { error: `Solo se puede reservar entre ${desde} y ${hasta}.` };
   const h = Math.min(Math.max(e.horas ?? HORAS_BASE, HORAS_BASE), HORAS_BASE + HORAS_EXTRA_MAX);
   const ocupados = await horariosOcupados(e.fecha, e.fecha);
-  const juegos = e.producto ? PRODUCTOS.filter((p) => p.id === e.producto) : PRODUCTOS;
+  const todos = [...PRODUCTOS, ...PROMOS];
+  const juegos = e.producto ? todos.filter((p) => p.id === e.producto) : todos;
   return {
     fecha: e.fecha,
     horas: h,
@@ -275,10 +281,11 @@ async function reservar(e: Record<string, unknown>, ctx: Contexto) {
   const inicio = aMinutos(r.inicio);
   const fin = inicio + r.horas * 60;
   const precio = calcularPrecio(r.producto, r.horas, r.comuna);
+  const [principal, ...otros] = juegosReserva(r.producto);
   const datos = {
     fecha: r.fecha,
-    producto: r.producto,
-    adicionales: null,
+    producto: principal,
+    adicionales: otros.length ? `|${otros.join("|")}|` : null,
     inicio,
     fin,
     total: precio.total,

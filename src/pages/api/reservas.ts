@@ -4,7 +4,7 @@ import type { APIRoute } from "astro";
 import { PUBLIC_META_PIXEL_ID } from "astro:env/client";
 import { CRM_WEBHOOK_SECRET, CRM_WEBHOOK_URL, META_CAPI_ACCESS_TOKEN, META_CAPI_TEST_EVENT_CODE } from "astro:env/server";
 import { PRODUCTOS } from "@design/data";
-import { aMinutos, calcularPrecio, etiquetaHorario, pesos, rangoReservable, REGION, reservaSchema } from "@/lib/reservas";
+import { aMinutos, calcularPrecio, etiquetaHorario, juegosReserva, pesos, rangoReservable, REGION, reservaSchema } from "@/lib/reservas";
 import { sendToCrm } from "@/lib/server/crm";
 import { sha256Hex } from "@/lib/server/crypto";
 import { buildFbc, sendMetaEvent } from "@/lib/server/meta-capi";
@@ -58,10 +58,12 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   // Huella de la IP (no se guarda la IP) para limitar reservas en serie.
   const ipHash = ip ? await sha256Hex(`reservas:${ip}`) : null;
 
+  // Una promo se guarda como su primer juego más los demás en «adicionales» (así ocupa todos en la agenda).
+  const [principal, ...otros] = juegosReserva(r.producto);
   const datos = {
     fecha: r.fecha,
-    producto: r.producto,
-    adicionales: null,
+    producto: principal,
+    adicionales: otros.length ? `|${otros.join("|")}|` : null,
     inicio,
     fin,
     total: precio.total,
